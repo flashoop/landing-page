@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>worker-runtime — autored.ai</title>
+    <meta
+      name="description"
+      content="Ephemeral, sandboxed cloud worker runtime powering autored.ai for authorized security agents on AWS, Vultr, and GCP."
+    />
+    <link rel="icon" type="image/png" href="../assets/auto-red-log.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body data-page="worker-runtime">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="../index.html" class="brand" aria-label="autored.ai">
+          <span class="brand-logo-wrap">
+            <img
+              src="../assets/auto-red-log.png"
+              alt="autored.ai — Automated Red Teaming for Modern Cloud"
+              class="brand-logo"
+            />
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav-links aria-label="Primary">
+          <a href="../index.html#projects" data-i18n="nav.projects">Projects</a>
+          <a href="worker-runtime.html" class="active">worker-runtime</a>
+          <a href="pai-skills.html">pai-skills</a>
+          <a href="../contribute.html" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+            ☀
+          </button>
+          <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to Chinese">
+            中
+          </button>
+          <a href="../contribute.html" class="btn btn-primary btn-sm" data-i18n="nav.joinUs">Join Us</a>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <a href="../index.html#projects" data-i18n="nav.projects">Projects</a>
+            <span>/</span>
+            <span>worker-runtime</span>
+          </div>
+
+          <div class="hero-kicker">
+            <span class="status-badge">
+              <span class="status-dot"></span>
+              <span data-i18n="home.statusActive">Active Development</span>
+            </span>
+            <span class="eyebrow" data-i18n="wr.eyebrow">Apache-2.0 · Bun &gt;= 1.4.4</span>
+          </div>
+
+          <h1>worker-runtime</h1>
+
+          <p class="hero-lead" data-i18n="wr.lead">
+            An ephemeral, sandboxed cloud worker runtime for authorized security agents. Provision
+            one isolated cloud VM per job on AWS, Vultr, or GCP, run a clean-slate Claude Code
+            session inside a fixed host scope, stream numbered events, and terminate the VM
+            automatically.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://github.com/flashoop/worker-runtime"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-i18n="wr.viewGithub"
+            >
+              View on GitHub ↗
+            </a>
+            <a href="../contribute.html" class="btn btn-secondary" data-i18n="wr.contribBtn">Contribute to worker-runtime</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="wr.featLabel">Features</div>
+              <h2 data-i18n="wr.featTitle">Designed for strict isolation and zero-secret workers</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 data-i18n="wr.f1.title">WorkerProtocol v1</h3>
+              <p data-i18n="wr.f1.desc">
+                Strongly-typed Zod schemas for tasks, sequenced idempotent event batches, and job
+                completion across 8 HTTP endpoints with version handshake at registration.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="wr.f2.title">Sandboxed Claude Code Session</h3>
+              <p data-i18n-html="wr.f2.desc">
+                Built from an empty environment with <code>PreToolUse</code> hook boundaries,
+                in-process MCP tools (<code>evidence</code> and <code>done</code> only), and deep
+                secret redaction.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="wr.f3.title">Multi-Cloud Provisioners</h3>
+              <p data-i18n="wr.f3.desc">
+                Zero-SDK provisioners for AWS EC2 (SigV4), Vultr, and GCP Compute Engine—with
+                egress allowlist firewalls, cloud-init sha256 verification, and orphan VM sweeping.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="wr.f4.title">Reproducible Packer Images</h3>
+              <p data-i18n-html="wr.f4.desc">
+                One <code>image/build.sh</code> and Packer template builds AWS AMIs, Vultr
+                snapshots, and GCP images with every CLI tool and wordlist pinned by sha256.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AWS Example -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="wr.qsLabel">Quick Start</div>
+              <h2 data-i18n="wr.qsTitle">Run a job on AWS EC2</h2>
+              <p class="section-desc" data-i18n-html="wr.qsDesc">
+                Import directly from <code>@flashoop/worker-runtime</code> to embed cloud worker
+                provisioning into your own control plane.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span>aws-job.ts</span>
+              <button type="button" class="copy-btn" data-copy-target="aws-example-code" data-i18n="ui.copy">
+                Copy
+              </button>
+            </div>
+            <pre><code id="aws-example-code">import { buildRunnerBundle } from "@flashoop/worker-runtime/bundle";
+import { AwsClient, AwsProvisioner } from "@flashoop/worker-runtime/clouds";
+
+const bundle = await buildRunnerBundle();
+
+const awsClient = new AwsClient(
+  {
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID!,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY!,
+  },
+  process.env.AWS_REGION ?? "us-east-1",
+);
+
+const provisioner = new AwsProvisioner(awsClient, {
+  project: "my-security-lab",
+  environment: "dev",
+  bundleSha256: () =&gt; bundle.sha256,
+  amiId: process.env.AWS_AMI_ID!,
+  instanceType: "t3.small",
+  subnetId: process.env.AWS_SUBNET_ID!,
+  securityGroupId: process.env.AWS_SECURITY_GROUP_ID!,
+});</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- WorkerProtocol v1 Table -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="wr.archLabel">Architecture</div>
+              <h2 data-i18n="wr.archTitle">WorkerProtocol v1 Endpoints</h2>
+              <p class="section-desc" data-i18n-html="wr.archDesc">
+                Workers never hold real cloud or LLM provider API keys. Model requests go through
+                <code>/w/llm/*</code> with a short-lived model token.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="wr.th.endpoint">Endpoint</th>
+                  <th data-i18n="wr.th.auth">Auth</th>
+                  <th data-i18n="wr.th.purpose">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>GET /w/bundle</code></td>
+                  <td data-i18n="wr.ep1.auth">Enrollment token</td>
+                  <td data-i18n="wr.ep1.desc">Downloads single-file JS worker bundle (VM verifies sha256)</td>
+                </tr>
+                <tr>
+                  <td><code>POST /w/register</code></td>
+                  <td data-i18n="wr.ep2.auth">Enrollment token</td>
+                  <td data-i18n-html="wr.ep2.desc">Protocol handshake returning scoped <code>token</code> &amp; <code>modelToken</code></td>
+                </tr>
+                <tr>
+                  <td><code>GET /w/jobs/:id/task</code></td>
+                  <td data-i18n="wr.ep3.auth">Job token</td>
+                  <td data-i18n-html="wr.ep3.desc">Fetches the job's authorized <code>Task</code> specification</td>
+                </tr>
+                <tr>
+                  <td><code>GET /w/pai</code></td>
+                  <td data-i18n="wr.ep4.auth">Job token</td>
+                  <td data-i18n="wr.ep4.desc">Downloads optional gzip tar skill archive (verified by sha256)</td>
+                </tr>
+                <tr>
+                  <td><code>POST /w/jobs/:id/events</code></td>
+                  <td data-i18n="wr.ep5.auth">Job token</td>
+                  <td data-i18n="wr.ep5.desc">Streams numbered, idempotent events and heartbeat acks</td>
+                </tr>
+                <tr>
+                  <td><code>POST /w/jobs/:id/complete</code></td>
+                  <td data-i18n="wr.ep6.auth">Job token</td>
+                  <td data-i18n="wr.ep6.desc">Reports final job outcome once all events are acknowledged</td>
+                </tr>
+                <tr>
+                  <td><code>POST /w/jobs/:id/bootstrap-failure</code></td>
+                  <td data-i18n="wr.ep7.auth">Enrollment token</td>
+                  <td data-i18n="wr.ep7.desc">Reports VM bootstrap failure diagnostics before registration</td>
+                </tr>
+                <tr>
+                  <td><code>POST /w/llm/*</code></td>
+                  <td data-i18n="wr.ep8.auth">Model token</td>
+                  <td data-i18n="wr.ep8.desc">LLM proxy endpoint where the control plane injects the provider key</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contribute CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="community-panel">
+            <div>
+              <div class="section-label" data-i18n="wr.ctaLabel">Contribute</div>
+              <h2 style="margin: 0" data-i18n="wr.ctaTitle">Run the full test suite locally at $0</h2>
+              <p style="margin: 8px 0 0; color: var(--text-secondary)" data-i18n-html="wr.ctaDesc">
+                Clone the repo and run <code>bun install &amp;&amp; bun test</code>. Preloaded
+                network guards and cloud/model stand-ins ensure zero cloud or LLM spend.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <a href="../contribute.html" class="btn btn-primary" data-i18n="home.becomeContributor">Become a Contributor →</a>
+              <a href="pai-skills.html" class="btn btn-secondary" data-i18n="wr.nextBtn">Next: pai-skills</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n-html="footer.compact">
+          <strong style="color: var(--text)">autored.ai</strong> · Automated Red Teaming for Modern
+          Cloud · Apache-2.0 License
+        </div>
+        <div class="footer-links">
+          <a href="../index.html" data-i18n="nav.home">Home</a>
+          <a href="pai-skills.html">pai-skills</a>
+          <a href="../contribute.html" data-i18n="nav.contribute">Contribute</a>
+          <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/config.js"></script>
+    <script src="../assets/i18n.js"></script>
+    <script src="../assets/main.js"></script>
+  </body>
+</html>

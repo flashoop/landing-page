@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Become a Contributor — autored.ai</title>
+    <meta
+      name="description"
+      content="Join the autored.ai open-source community. Apply as a contributor via Tally Forms or reach maintainers at flashoop@gmail.com."
+    />
+    <link rel="icon" type="image/png" href="assets/auto-red-log.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body data-page="contribute">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="autored.ai">
+          <span class="brand-logo-wrap">
+            <img
+              src="assets/auto-red-log.png"
+              alt="autored.ai — Automated Red Teaming for Modern Cloud"
+              class="brand-logo"
+            />
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav-links aria-label="Primary">
+          <a href="index.html#projects" data-i18n="nav.projects">Projects</a>
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="contribute.html" class="active" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+            ☀
+          </button>
+          <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to Chinese">
+            中
+          </button>
+          <a href="#apply" class="btn btn-primary btn-sm" data-i18n="nav.applyNow">Apply Now</a>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <span data-i18n="nav.contribute">Contribute</span>
+          </div>
+
+          <div class="hero-kicker">
+            <span class="eyebrow" data-i18n="home.commLabel">Join the Community</span>
+            <span class="hero-subline" data-i18n="contrib.subline"
+              >Developers · Security Researchers · AI Engineers · Maintainers</span
+            >
+          </div>
+
+          <h1 data-i18n="contrib.h1">Contributor Application</h1>
+
+          <p class="hero-lead" data-i18n-html="contrib.lead">
+            We collaborate with engineers and researchers building <strong>autored.ai</strong>—a
+            practical, verifiable open-source automated red teaming platform for modern cloud
+            environments. Whether you want to ship a pull request, co-design a protocol extension,
+            or maintain community skills—we would love to hear from you.
+          </p>
+        </div>
+      </section>
+
+      <!-- Open Technical Directions -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="contrib.tracksLabel">Open Technical Directions</div>
+              <h2 data-i18n="contrib.tracksTitle">Where you can make an immediate impact</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-top">
+                <span class="card-index">TRACK 01</span>
+                <span class="tag">worker-runtime</span>
+              </div>
+              <h3 data-i18n="contrib.t1.title">Cloud Provisioners &amp; Sandboxing</h3>
+              <p data-i18n-html="contrib.t1.desc">
+                Extend AWS, Vultr, and GCP provisioners, harden cloud-init egress firewalls,
+                improve Packer image reproducibility, and refine <code>PreToolUse</code> hooks.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-index">TRACK 02</span>
+                <span class="tag">pai-skills</span>
+              </div>
+              <h3 data-i18n="contrib.t2.title">Security Research &amp; Community Skills</h3>
+              <p data-i18n-html="contrib.t2.desc">
+                Author clean, passive recon, header/TLS hygiene, API inventory, and evidence
+                reporting skills validated by <code>pai-skill lint</code>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-index">TRACK 03</span>
+                <span class="tag">AI / Agents</span>
+              </div>
+              <h3 data-i18n="contrib.t3.title">Agent Reliability &amp; Eval Tooling</h3>
+              <p data-i18n-html="contrib.t3.desc">
+                Improve deterministic <code>modelStandIn</code> test scenarios, budget/turn
+                guardrails, secret redaction edge cases, and structured MCP evidence schemas.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-top">
+                <span class="card-index">TRACK 04</span>
+                <span class="tag">Community</span>
+              </div>
+              <h3 data-i18n="contrib.t4.title">Maintainers, Docs &amp; Examples</h3>
+              <p data-i18n="contrib.t4.desc">
+                Review PRs, build reference control-plane integrations, write multilingual
+                documentation, and help triage issues with the community.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Application Form (Tally Forms + Direct Contact) -->
+      <section id="apply" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="contrib.applyLabel">How to Participate</div>
+              <h2 data-i18n="contrib.applyTitle">Apply via Tally Forms or email maintainers directly</h2>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items: start">
+            <!-- Tally Forms Panel -->
+            <div class="tally-box">
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 12px;
+                  margin-bottom: 16px;
+                "
+              >
+                <div>
+                  <div class="section-label" style="margin-bottom: 2px">Tally Forms</div>
+                  <h3 style="margin: 0; font-size: 18px" data-i18n="contrib.tallyTitle">Contributor Application Form</h3>
+                </div>
+                <a
+                  id="tally-external-link"
+                  href="https://tally.so"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-i18n="contrib.openTally"
+                >
+                  Open in Tally ↗
+                </a>
+              </div>
+
+              <!-- Automatically replaced by Tally iframe when tallyFormId is set in assets/config.js -->
+              <div id="tally-embed-mount"></div>
+
+              <form id="contributor-fallback-form">
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="app-name" data-i18n="contrib.form.nameLabel">Name / Handle</label>
+                    <input
+                      id="app-name"
+                      name="name"
+                      type="text"
+                      placeholder="Alex Rivera"
+                      data-i18n-placeholder="contrib.form.namePh"
+                      required
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="app-github" data-i18n="contrib.form.githubLabel">GitHub Profile</label>
+                    <input
+                      id="app-github"
+                      name="github"
+                      type="text"
+                      placeholder="https://github.com/your-handle"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="app-role" data-i18n="contrib.form.roleLabel">Primary Focus</label>
+                    <select id="app-role" name="role">
+                      <option value="Developer" data-i18n="contrib.form.roleDev">Developer</option>
+                      <option value="Security Researcher" data-i18n="contrib.form.roleSec">Security Researcher</option>
+                      <option value="AI Engineer" data-i18n="contrib.form.roleAI">AI Engineer</option>
+                      <option value="Maintainer" data-i18n="contrib.form.roleMaint">Maintainer</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="app-project" data-i18n="contrib.form.projLabel">Interested Project</label>
+                    <select id="app-project" name="project">
+                      <option value="worker-runtime">worker-runtime</option>
+                      <option value="pai-skills">pai-skills</option>
+                      <option value="Both projects" data-i18n="contrib.form.projBoth">Both projects</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="app-note" data-i18n="contrib.form.noteLabel">What would you like to build or contribute?</label>
+                  <textarea
+                    id="app-note"
+                    name="note"
+                    rows="4"
+                    placeholder="Briefly share your background, a skill idea, or an area of worker-runtime you want to work on."
+                    data-i18n-placeholder="contrib.form.notePh"
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%" data-i18n="contrib.form.submit">
+                  Submit Application via Email →
+                </button>
+                <p style="margin: 10px 0 0; font-size: 12px; color: var(--text-muted)" data-i18n-html="contrib.form.tip">
+                  Tip for site owners: set <code>tallyFormId</code> in
+                  <code>assets/config.js</code> to render your live Tally Forms embed here.
+                </p>
+              </form>
+            </div>
+
+            <!-- Direct Contact & GitHub Card -->
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div class="contact-card">
+                <div class="section-label" style="margin-bottom: 0" data-i18n="contrib.directLabel">Direct Contact</div>
+                <h3 style="margin: 0; font-size: 18px" data-i18n="contrib.directTitle">Reach the Maintainers</h3>
+                <p style="margin: 0; font-size: 14px; color: var(--text-secondary)" data-i18n="contrib.directDesc">
+                  Use our dedicated contact email for technical collaboration, commercial
+                  partnerships, security disclosures, or maintainer discussions:
+                </p>
+                <div class="email-row">
+                  <span class="email-chip">flashoop@gmail.com</span>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-copy-text="flashoop@gmail.com"
+                    data-i18n="contrib.copyEmail"
+                  >
+                    Copy Email
+                  </button>
+                  <a href="mailto:flashoop@gmail.com" class="btn btn-primary btn-sm" data-i18n="contrib.sendEmail">Send Email</a>
+                </div>
+              </div>
+
+              <div class="contact-card">
+                <div class="section-label" style="margin-bottom: 0" data-i18n="contrib.ghLabel">Start Directly on GitHub</div>
+                <h3 style="margin: 0; font-size: 18px" data-i18n="contrib.ghTitle">No gatekeeping—PRs are always open</h3>
+                <p style="margin: 0; font-size: 14px; color: var(--text-secondary)" data-i18n="contrib.ghDesc">
+                  You don't need to wait for approval to open an issue or submit a pull request.
+                  Both repositories run 100% offline test suites at $0.
+                </p>
+                <div class="repo-links" style="margin-top: 4px">
+                  <a
+                    href="https://github.com/flashoop/worker-runtime"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-pill"
+                  >
+                    ↗ flashoop/worker-runtime
+                  </a>
+                  <a
+                    href="https://github.com/flashoop/pai-skills"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="repo-pill"
+                  >
+                    ↗ flashoop/pai-skills
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n-html="footer.full">
+          <strong style="color: var(--text)">autored.ai</strong> · Automated Red Teaming for Modern
+          Cloud · Apache-2.0 License · Authorized security testing only.
+        </div>
+        <div class="footer-links">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/i18n.js"></script>
+    <script src="assets/main.js"></script>
+  </body>
+</html>

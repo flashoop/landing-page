@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>autored.ai — Automated Red Teaming for Modern Cloud</title>
+    <meta
+      name="description"
+      content="autored.ai — Automated Red Teaming for Modern Cloud. Open-source, cloud-isolated security automation powered by worker-runtime and pai-skills."
+    />
+    <link rel="icon" type="image/png" href="assets/auto-red-log.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body data-page="index">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="autored.ai">
+          <span class="brand-logo-wrap">
+            <img
+              src="assets/auto-red-log.png"
+              alt="autored.ai — Automated Red Teaming for Modern Cloud"
+              class="brand-logo"
+            />
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav-links aria-label="Primary">
+          <a href="#projects" class="active" data-i18n="nav.projects">Projects</a>
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+            ☀
+          </button>
+          <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to Chinese">
+            中
+          </button>
+          <a href="contribute.html" class="btn btn-primary btn-sm" data-i18n="nav.joinUs">Join Us</a>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-kicker">
+            <span class="eyebrow" data-i18n="home.eyebrow">autored.ai · Open Source</span>
+            <span class="hero-subline" data-i18n="home.subline">AUTOMATED RED TEAMING FOR MODERN CLOUD</span>
+          </div>
+
+          <h1 data-i18n="home.h1">Automated Red Teaming for Modern Cloud.</h1>
+
+          <p class="hero-lead" data-i18n-html="home.lead">
+            <strong>autored.ai</strong> is an open-source automated red teaming platform built for
+            modern cloud environments. We maintain auditable, zero-bloat building blocks for
+            authorized security automation—combining ephemeral cloud worker runtimes and
+            plain-Markdown agent skill specifications designed for isolation, determinism, and open
+            standards.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary" data-i18n="home.exploreProjects">Explore Projects</a>
+            <a href="contribute.html" class="btn btn-secondary" data-i18n="home.becomeContributor">Become a Contributor</a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="repo-links">
+              <a
+                href="https://github.com/flashoop/worker-runtime"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-pill"
+              >
+                <span>↗</span>
+                <span>flashoop/worker-runtime</span>
+              </a>
+              <a
+                href="https://github.com/flashoop/pai-skills"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-pill"
+              >
+                <span>↗</span>
+                <span>flashoop/pai-skills</span>
+              </a>
+            </div>
+            <div class="directions-strip" data-i18n="home.tracks">
+              Open tracks: Cloud Provisioners · Sandboxed Agents · Recon Skills · Protocol Tooling
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Showcase -->
+      <section id="projects" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="home.projectsLabel">Active Repositories</div>
+              <h2 data-i18n="home.projectsTitle">Core open-source building blocks of autored.ai</h2>
+              <p class="section-desc" data-i18n="home.projectsDesc">
+                Each repository solves one layer of automated red teaming cleanly with strict
+                boundaries, Apache-2.0 licensing, and offline $0 test suites so anyone can
+                contribute immediately.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <!-- Project Alpha: worker-runtime -->
+            <article class="card card-interactive">
+              <div class="card-top">
+                <span class="card-index" data-i18n="home.wr.index">PROJECT 01 · RUNTIME</span>
+                <span class="status-badge">
+                  <span class="status-dot"></span>
+                  <span data-i18n="home.statusActive">Active Development</span>
+                </span>
+              </div>
+
+              <h3>worker-runtime</h3>
+              <p data-i18n="home.wr.desc">
+                An ephemeral, sandboxed cloud worker runtime for authorized security agents. Spins
+                up one isolated cloud VM per job on AWS, Vultr, or GCP, runs a clean-slate Claude
+                Code session inside a fixed host scope, streams sequenced events, and destroys the
+                VM on completion.
+              </p>
+
+              <ul class="card-list">
+                <li data-i18n-html="home.wr.li1"><strong>WorkerProtocol v1</strong>: 8 typed endpoints + version handshake</li>
+                <li data-i18n-html="home.wr.li2"><strong>Cloud-only isolation</strong>: AWS EC2, Vultr &amp; GCP provisioners</li>
+                <li data-i18n-html="home.wr.li3"><strong>Zero provider keys on VMs</strong>: scoped model proxy tokens only</li>
+                <li data-i18n-html="home.wr.li4"><strong>$0 offline test suite</strong>: cloud &amp; LLM stand-ins included</li>
+              </ul>
+
+              <div class="tag-list" style="margin-bottom: 20px">
+                <span class="tag" data-i18n="home.wr.tag1">TypeScript / Bun</span>
+                <span class="tag" data-i18n="home.wr.tag2">AWS · Vultr · GCP</span>
+                <span class="tag" data-i18n="home.wr.tag3">Packer</span>
+                <span class="tag" data-i18n="home.wr.tag4">Apache-2.0</span>
+              </div>
+
+              <div class="card-footer">
+                <a href="projects/worker-runtime.html" class="btn btn-primary btn-sm" data-i18n="home.wr.cta">
+                  Explore Architecture →
+                </a>
+                <a
+                  href="https://github.com/flashoop/worker-runtime"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-i18n="home.githubRepo"
+                >
+                  GitHub Repo ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Project Beta: pai-skills -->
+            <article class="card card-interactive">
+              <div class="card-top">
+                <span class="card-index" data-i18n="home.ps.index">PROJECT 02 · SPECIFICATION</span>
+                <span class="status-badge">
+                  <span class="status-dot"></span>
+                  <span data-i18n="home.statusActive">Active Development</span>
+                </span>
+              </div>
+
+              <h3>pai-skills</h3>
+              <p data-i18n="home.ps.desc">
+                The open PAI Skill Specification v1, a zero-dependency loader and safety linter, and
+                a community library of plain-Markdown security reconnaissance skills. Skills are
+                instructions only—nothing in a skill ever executes.
+              </p>
+
+              <ul class="card-list">
+                <li data-i18n-html="home.ps.li1"><strong>SPEC v1</strong>: flat Markdown folders, YAML front matter, ≤ 64 KiB</li>
+                <li data-i18n-html="home.ps.li2"><strong>Safety linter</strong>: blocks shell lines &amp; scope-overreach prompts</li>
+                <li data-i18n-html="home.ps.li3"><strong>Layered namespaces</strong>: clean separation of community &amp; private</li>
+                <li data-i18n-html="home.ps.li4"><strong>Built-in skills</strong>: recon, HTTP surface, tech stack, scope &amp; evidence</li>
+              </ul>
+
+              <div class="tag-list" style="margin-bottom: 20px">
+                <span class="tag" data-i18n="home.ps.tag1">Markdown Spec</span>
+                <span class="tag" data-i18n="home.ps.tag2">Zero-Dep Loader</span>
+                <span class="tag" data-i18n="home.ps.tag3">CLI Linter</span>
+                <span class="tag" data-i18n="home.ps.tag4">Apache-2.0</span>
+              </div>
+
+              <div class="card-footer">
+                <a href="projects/pai-skills.html" class="btn btn-primary btn-sm" data-i18n="home.ps.cta">
+                  Explore Specification →
+                </a>
+                <a
+                  href="https://github.com/flashoop/pai-skills"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-i18n="home.githubRepo"
+                >
+                  GitHub Repo ↗
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How They Fit Together -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="home.archLabel">System Architecture</div>
+              <h2 data-i18n="home.archTitle">How the stack works end-to-end</h2>
+              <p class="section-desc" data-i18n="home.archDesc">
+                Keep orchestration, credentials, and policy in your control plane while delegating
+                isolated execution to ephemeral cloud workers guided by audited skills.
+              </p>
+            </div>
+          </div>
+
+          <div class="arch-box">
+            <div class="arch-flow">
+              <div class="arch-node">
+                <div class="arch-node-label" data-i18n="home.arch1.label">01 · Control Plane</div>
+                <h4 data-i18n="home.arch1.title">Your Orchestrator</h4>
+                <p data-i18n-html="home.arch1.desc">
+                  Holds cloud &amp; LLM keys, serves <code>WorkerProtocol v1</code> endpoints, signs
+                  short-lived enrollment tokens, and loads layered <code>pai-skills</code>.
+                </p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-label" data-i18n="home.arch2.label">02 · Cloud VM</div>
+                <h4>worker-runtime</h4>
+                <p data-i18n-html="home.arch2.desc">
+                  Boots a hardened AWS, Vultr, or GCP VM from a Packer image, enforces an egress
+                  allowlist firewall, verifies bundle <code>sha256</code>, and runs the agent.
+                </p>
+              </div>
+              <div class="arch-node">
+                <div class="arch-node-label" data-i18n="home.arch3.label">03 · Methodology</div>
+                <h4>pai-skills</h4>
+                <p data-i18n="home.arch3.desc">
+                  Mounted read-only as verified Markdown instructions. Enforces scope discipline,
+                  structured recon tables, and redacted evidence output.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open-Source Principles -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="home.philLabel">Engineering Philosophy</div>
+              <h2 data-i18n="home.philTitle">Built for clarity, safety, and real contributors</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 data-i18n="home.phil1.title">Cloud-Isolated by Default</h3>
+              <p data-i18n="home.phil1.desc">
+                Real jobs never run on developer laptops. Every job executes on a throwaway cloud VM
+                with strict egress rules and automatic termination.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="home.phil2.title">Zero-Cost Offline Testing</h3>
+              <p data-i18n="home.phil2.desc">
+                Every repository ships with preloaded network guards and local stand-ins so
+                contributors can run the entire test suite locally at $0.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="home.phil3.title">Authorized &amp; Auditable</h3>
+              <p data-i18n="home.phil3.desc">
+                Small codebases, minimal dependencies, pinned tool checksums, and Apache-2.0
+                licensing—strictly for targets you are authorized to test.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Join the Community -->
+      <section id="community" class="section">
+        <div class="container">
+          <div class="community-panel">
+            <div>
+              <div class="section-label" data-i18n="home.commLabel">Join the Community</div>
+              <h2 style="margin: 0" data-i18n="home.commTitle">Build the next generation of open security tooling</h2>
+              <p class="community-roles" data-i18n="home.commRoles">
+                Developers · Security Researchers · AI Engineers · Maintainers
+              </p>
+              <p style="margin: 12px 0 0; color: var(--text-secondary); max-width: 580px" data-i18n-html="home.commDesc">
+                Contribute a new cloud provisioner, improve sandbox hooks, author a community recon
+                skill, or discuss technical and commercial partnerships directly with maintainers at
+                <a href="mailto:flashoop@gmail.com" class="mono" style="text-decoration: underline"
+                  >flashoop@gmail.com</a
+                >.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <a href="contribute.html" class="btn btn-primary" data-i18n="home.commApply">Contributor Application →</a>
+              <a href="mailto:flashoop@gmail.com" class="btn btn-secondary">flashoop@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n-html="footer.full">
+          <strong style="color: var(--text)">autored.ai</strong> · Automated Red Teaming for Modern
+          Cloud · Apache-2.0 License · Authorized security testing only.
+        </div>
+        <div class="footer-links">
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
+          <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/i18n.js"></script>
+    <script src="assets/main.js"></script>
+  </body>
+</html>
