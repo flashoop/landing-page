@@ -162,8 +162,6 @@ window.SITE_I18N = {
       "contrib.form.notePh":
         "请简要介绍你的技术背景、想编写的技能想法，或希望参与的 worker-runtime 模块。",
       "contrib.form.submit": "通过邮件提交申请 →",
-      "contrib.form.tip":
-        "站点维护者提示：在 <code>assets/config.js</code> 中配置 <code>tallyFormId</code> 即可在此处直接嵌入实时 Tally 表单。",
 
       "contrib.directLabel": "直接联系",
       "contrib.directTitle": "联系项目维护者",
