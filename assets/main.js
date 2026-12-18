@@ -152,16 +152,29 @@
   }
 
   if (tallyMount && cfg.tallyFormId) {
+    const embedUrl = `https://tally.so/embed/${encodeURIComponent(cfg.tallyFormId)}?alignLeft=1&hideTitle=1&dynamicHeight=1`;
     const iframe = document.createElement("iframe");
-    iframe.src = `https://tally.so/embed/${encodeURIComponent(cfg.tallyFormId)}?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1`;
+    iframe.setAttribute("data-tally-src", embedUrl);
+    iframe.src = embedUrl;
     iframe.width = "100%";
-    iframe.height = "520";
+    iframe.height = "680";
     iframe.frameBorder = "0";
     iframe.title = "Contributor Application (Tally Forms)";
     iframe.style.borderRadius = "8px";
     tallyMount.innerHTML = "";
     tallyMount.appendChild(iframe);
     if (fallbackForm) fallbackForm.style.display = "none";
+
+    // Load Tally's official embed script so dynamicHeight=1 resizes the iframe automatically.
+    if (typeof window.Tally !== "undefined") {
+      window.Tally.loadEmbeds();
+    } else if (!document.querySelector('script[src="https://tally.so/widgets/embed.js"]')) {
+      const script = document.createElement("script");
+      script.src = "https://tally.so/widgets/embed.js";
+      script.async = true;
+      script.onload = () => window.Tally?.loadEmbeds();
+      document.body.appendChild(script);
+    }
   }
 
   // Fallback interactive form -> opens pre-filled mailto to flashoop@gmail.com
