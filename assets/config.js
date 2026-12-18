@@ -4,8 +4,8 @@
 window.SITE_CONFIG = {
   organization: "autored.ai",
   contactEmail: "flashoop@gmail.com",
-  tallyFormId: "", // e.g. "wM1abc" -> loads https://tally.so/embed/wM1abc
-  tallyFormUrl: "https://tally.so", // Direct fallback link to your Tally form
+  tallyFormId: "Dq1x7Z", // e.g. "wM1abc" -> loads https://tally.so/embed/wM1abc
+  tallyFormUrl: "https://tally.so/r/Dq1x7Z", // Direct fallback link to your Tally form
   repos: {
     workerRuntime: "https://github.com/flashoop/worker-runtime",
     paiSkills: "https://github.com/flashoop/pai-skills",
