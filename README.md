@@ -7,6 +7,7 @@ Static, zero-build landing page for **autored.ai** (*Automated Red Teaming for M
 - `index.html` — Unified showcase homepage (`Open Source Initiative`, Hero, Projects overview, System Architecture, Engineering Philosophy, Join the Community).
 - `projects/worker-runtime.html` — Dedicated project page for [`flashoop/worker-runtime`](https://github.com/flashoop/worker-runtime) with AWS quick-start example and `WorkerProtocol v1` endpoints.
 - `projects/pai-skills.html` — Dedicated project page for [`flashoop/pai-skills`](https://github.com/flashoop/pai-skills) with community skills catalog, example `SKILL.md`, and loader snippet.
+- `trial-guide.html` — End-to-end self-serve trial walkthrough (request trial, invite email & code, DNS TXT verification, staging host & RoE signing, real `staging.autored.ai` results, and Markdown report checkout).
 - `contribute.html` — Contributor application entry with Tally Forms embed support and direct maintainer contact (`flashoop@gmail.com`).
 
 ## Configure Tally Forms

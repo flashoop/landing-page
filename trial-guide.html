@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trial Onboarding &amp; Report Guide — autored.ai</title>
+    <meta
+      name="description"
+      content="Complete customer walkthrough for autored.ai self-serve security trials: request a trial, verify your staging host via DNS TXT, sign Rules of Engagement, run a cloud-isolated test, and download the Markdown report."
+    />
+    <link rel="icon" type="image/png" href="assets/logo-mini.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body data-page="trial-guide">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand" aria-label="autored.ai">
+          <span class="brand-logo-wrap">
+            <img
+              src="assets/auto-red-log.png"
+              alt="autored.ai — Automated Red Teaming for Modern Cloud"
+              class="brand-logo"
+            />
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav-links aria-label="Primary">
+          <a href="index.html#projects" data-i18n="nav.projects">Projects</a>
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="trial-guide.html" class="active" data-i18n="nav.trialGuide">Trial Guide</a>
+          <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+            ☀
+          </button>
+          <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to Chinese">
+            中
+          </button>
+          <a href="https://trial.autored.ai" class="btn btn-primary btn-sm" data-i18n="nav.startTrial">
+            Start Trial
+          </a>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero & 6-Step Flow Overview -->
+      <section class="hero hero-compact">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <span data-i18n="nav.trialGuide">Trial Guide</span>
+          </div>
+
+          <div class="hero-kicker">
+            <span class="eyebrow" data-i18n="tg.eyebrow">Self-Serve Trial · Cloud-Isolated</span>
+            <span class="hero-subline" data-i18n="tg.subline">END-TO-END CUSTOMER WALKTHROUGH</span>
+          </div>
+
+          <h1 data-i18n="tg.h1">From trial request to verified security report in 6 steps.</h1>
+
+          <p class="hero-lead" data-i18n-html="tg.lead">
+            Follow a complete real-world run on <code>staging.autored.ai</code>—from requesting an
+            invitation with your work email and proving domain ownership via DNS TXT, to signing the
+            Rules of Engagement, watching results in real time, and downloading the Markdown report.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://trial.autored.ai" class="btn btn-primary" data-i18n="tg.ctaPortal">
+              Open Trial Portal →
+            </a>
+            <a href="#step-1" class="btn btn-secondary" data-i18n="tg.ctaStep1">
+              Start at Step 1 ↓
+            </a>
+          </div>
+
+          <div class="tag-list">
+            <span class="tag" data-i18n="tg.meta1">1 Free Security Test</span>
+            <span class="tag" data-i18n="tg.meta2">Up to $0.50 Model Budget</span>
+            <span class="tag" data-i18n="tg.meta3">20-Minute Run Cap</span>
+            <span class="tag" data-i18n="tg.meta4">Ephemeral Cloud VM</span>
+          </div>
+
+          <!-- 6-Step Interactive Pipeline -->
+          <nav class="pipeline-strip" aria-label="Trial onboarding steps">
+            <a href="#step-1" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 01</span>
+              <span class="pipeline-step-title" data-i18n="tg.p1.title">Request Trial</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p1.sub">Company &amp; work email</span>
+            </a>
+            <a href="#step-2" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 02</span>
+              <span class="pipeline-step-title" data-i18n="tg.p2.title">Invite Email</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p2.sub">One-click code sign-in</span>
+            </a>
+            <a href="#step-3" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 03</span>
+              <span class="pipeline-step-title" data-i18n="tg.p3.title">DNS TXT Verify</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p3.sub">Prove host ownership</span>
+            </a>
+            <a href="#step-4" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 04</span>
+              <span class="pipeline-step-title" data-i18n="tg.p4.title">Host &amp; RoE</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p4.sub">Sign rules &amp; start test</span>
+            </a>
+            <a href="#step-5" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 05</span>
+              <span class="pipeline-step-title" data-i18n="tg.p5.title">Inspect Results</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p5.sub">Table, inspector &amp; graphs</span>
+            </a>
+            <a href="#step-6" class="pipeline-step">
+              <span class="pipeline-step-num">STEP 06</span>
+              <span class="pipeline-step-title" data-i18n="tg.p6.title">Checkout Report</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p6.sub">Download Markdown report</span>
+            </a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Step 1: Request a Trial -->
+      <section id="step-1" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">01</div>
+            <div>
+              <h2 data-i18n="tg.s1.title">Request a trial</h2>
+              <p data-i18n-html="tg.s1.desc">
+                Visit <code>https://trial.autored.ai</code>, click <strong>Request a trial</strong>,
+                and submit your company name and corporate email address.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-meta-grid">
+            <div class="step-checklist">
+              <h3 data-i18n="tg.s1.listTitle">What to do</h3>
+              <ol>
+                <li data-i18n-html="tg.s1.li1">
+                  On the sign-in screen, click <strong>Request a trial</strong> to open the
+                  self-serve application form.
+                </li>
+                <li data-i18n-html="tg.s1.li2">
+                  Enter your <strong>Company</strong> name and <strong>Work email</strong>.
+                </li>
+                <li data-i18n-html="tg.s1.li3">
+                  Click <strong>Email me an invitation</strong>. The page confirms an invitation is
+                  on its way to your inbox.
+                </li>
+                <li data-i18n-html="tg.s1.li4">
+                  Want to preview output first? Click <strong>View Demo</strong> below the card to
+                  explore a recorded run with zero sign-in.
+                </li>
+              </ol>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title" data-i18n="tg.s1.noteTitle">Work email &amp; fair-use limits</div>
+              <p data-i18n="tg.s1.note1">
+                A corporate email domain is required (personal webmail such as gmail, outlook, qq, or
+                163 is not accepted). Up to 2 trials per company domain are granted every 30 days.
+              </p>
+              <p data-i18n="tg.s1.note2">
+                No trial grant is created until you redeem the code from your inbox, proving control
+                of the corporate email address.
+              </p>
+            </div>
+          </div>
+
+          <figure class="shot-frame" style="margin: 0">
+            <div class="shot-chrome">
+              <span class="shot-dots" aria-hidden="true">
+                <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+              </span>
+              <span class="shot-url">https://trial.autored.ai/</span>
+              <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/trial-guide/01-request-trial.png"
+              aria-label="Zoom Step 1 screenshot"
+            >
+              <img
+                src="assets/trial-guide/01-request-trial.png"
+                alt="Request a trial form on trial.autored.ai with Company and Work email fields"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="shot-caption" data-i18n="tg.s1.cap">
+              Step 1: Enter Company and Work email on trial.autored.ai and click “Email me an
+              invitation”.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 2: Receive Invitation Email & Sign In -->
+      <section id="step-2" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">02</div>
+            <div>
+              <h2 data-i18n="tg.s2.title">Receive the invitation email &amp; sign in</h2>
+              <p data-i18n-html="tg.s2.desc">
+                Within seconds your inbox receives a plain-text email titled
+                <strong>Your AutoRed security trial</strong> with a one-click sign-in link and a
+                fallback invite code.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-meta-grid">
+            <div class="step-checklist">
+              <h3 data-i18n="tg.s2.listTitle">What to do</h3>
+              <ol>
+                <li data-i18n="tg.s2.li1">
+                  Open the invitation email from AutoRed Trial and keep it saved—you will reuse the
+                  same invite code if you come back later for your report.
+                </li>
+                <li data-i18n-html="tg.s2.li2">
+                  Click the <code>https://trial.autored.ai/#invite=...</code> link; the page
+                  automatically populates the <strong>Invite code</strong> field.
+                </li>
+                <li data-i18n-html="tg.s2.li3">
+                  Enter the same <strong>Work email</strong> and click <strong>Continue</strong> to
+                  activate your grant and sign in.
+                </li>
+              </ol>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title" data-i18n="tg.s2.noteTitle">Privacy &amp; invite lifetime</div>
+              <p data-i18n-html="tg.s2.note1">
+                The code travels in the URL fragment (<code>#invite=...</code>), which browsers
+                never send to servers and the page strips immediately after reading—keeping invite
+                codes out of access logs and Referer headers.
+              </p>
+              <p data-i18n-html="tg.s2.note2">
+                Unopened invite links expire after <strong>7 days</strong>. Once activated, your
+                grant stays active for <strong>14 days</strong> so you can sign back in anytime to
+                review findings and download reports.
+              </p>
+            </div>
+          </div>
+
+          <div class="shot-grid-2">
+            <figure class="shot-frame" style="margin: 0">
+              <div class="shot-chrome">
+                <span class="shot-dots" aria-hidden="true">
+                  <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+                </span>
+                <span class="shot-url">Inbox — Your AutoRed security trial</span>
+                <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/trial-guide/02-invite-email.png"
+                aria-label="Zoom Step 2a invitation email screenshot"
+              >
+                <img
+                  src="assets/trial-guide/02-invite-email.png"
+                  alt="Plain-text invitation email containing the trial.autored.ai invite link and code"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption class="shot-caption" data-i18n="tg.s2.cap1">
+                Step 2a: Plain-text invitation email containing the one-click link and fallback
+                invite code.
+              </figcaption>
+            </figure>
+
+            <figure class="shot-frame" style="margin: 0">
+              <div class="shot-chrome">
+                <span class="shot-dots" aria-hidden="true">
+                  <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+                </span>
+                <span class="shot-url">https://trial.autored.ai/</span>
+                <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+              </div>
+              <button
+                type="button"
+                class="shot-trigger"
+                data-lightbox-src="assets/trial-guide/03-signin.png"
+                aria-label="Zoom Step 2b sign-in screenshot"
+              >
+                <img
+                  src="assets/trial-guide/03-signin.png"
+                  alt="Open your invitation screen with work email and pre-filled invite code"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption class="shot-caption" data-i18n="tg.s2.cap2">
+                Step 2b: Invite code is auto-filled from the link; enter your Work email and click
+                Continue.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: Add Staging Host & DNS TXT Verification -->
+      <section id="step-3" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">03</div>
+            <div>
+              <h2 data-i18n="tg.s3.title">Add your staging host &amp; verify DNS TXT record</h2>
+              <p data-i18n="tg.s3.desc">
+                Trials only test hosts you control. Publish one deterministic DNS TXT record to
+                prove ownership and unlock your staging API for testing.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-meta-grid">
+            <div class="step-checklist">
+              <h3 data-i18n="tg.s3.listTitle">What to do</h3>
+              <ol>
+                <li data-i18n-html="tg.s3.li1">
+                  In <strong>Add your staging API</strong>, enter one exact public hostname such as
+                  <code>staging.autored.ai</code> (no <code>https://</code>, path, port, IP address,
+                  or wildcard; must resolve to a public IPv4 A record).
+                </li>
+                <li data-i18n-html="tg.s3.li2">
+                  Click <strong>Get the DNS record</strong> to generate your unique TXT challenge:
+                  <code>_worker-lab-trial.&lt;host&gt;</code>.
+                </li>
+                <li data-i18n-html="tg.s3.li3">
+                  Click <strong>Copy</strong> on both Name and Value, then publish the TXT record in
+                  your DNS provider (Cloudflare, Route 53, Aliyun DNS, etc.).
+                </li>
+                <li data-i18n-html="tg.s3.li4">
+                  Return and click <strong>Check and add</strong>. Once verified, the host is locked
+                  into your signed grant (up to 3 staging hosts per trial).
+                </li>
+              </ol>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title" data-i18n="tg.s3.noteTitle">DNS console tip</div>
+              <p data-i18n-html="tg.s3.note1">
+                Many DNS consoles automatically append your apex domain to the record name: for
+                <code>staging.autored.ai</code>, enter only <code>_worker-lab-trial.staging</code>
+                as the host/name in Cloudflare or Route 53.
+              </p>
+              <p data-i18n="tg.s3.note2">
+                You can safely close the browser while DNS propagates—the same host always produces
+                the same token. Verification queries Cloudflare and Google DNS-over-HTTPS (DoH).
+              </p>
+            </div>
+          </div>
+
+          <div class="code-window" style="margin-bottom: 20px">
+            <div class="code-bar">
+              <span data-i18n="tg.s3.cmdBar">Optional: verify propagation locally before clicking Check</span>
+              <button type="button" class="copy-btn" data-copy-target="dns-check-cmd" data-i18n="ui.copy">
+                Copy
+              </button>
+            </div>
+            <pre><code id="dns-check-cmd">dig +short TXT _worker-lab-trial.staging.autored.ai
+# Expected output:
+# "worker-lab-trial=&lt;your-40-char-verification-token&gt;"</code></pre>
+          </div>
+
+          <figure class="shot-frame" style="margin: 0">
+            <div class="shot-chrome">
+              <span class="shot-dots" aria-hidden="true">
+                <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+              </span>
+              <span class="shot-url">https://trial.autored.ai/ — Add your staging API</span>
+              <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/trial-guide/04-dns-record.png"
+              aria-label="Zoom Step 3 DNS TXT verification screenshot"
+            >
+              <img
+                src="assets/trial-guide/04-dns-record.png"
+                alt="Add your staging API screen displaying the DNS TXT record for staging.autored.ai"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="shot-caption" data-i18n="tg.s3.cap">
+              Step 3: Copy the generated TXT record for staging.autored.ai, publish it in DNS, and
+              click “Check and add”.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 4: Select Host, Sign RoE & Start Test -->
+      <section id="step-4" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">04</div>
+            <div>
+              <h2 data-i18n="tg.s4.title">Select staging host, sign Rules of Engagement &amp; start test</h2>
+              <p data-i18n-html="tg.s4.desc">
+                Your verified host immediately appears under <strong>Start a test</strong>. Select
+                it, sign the electronic Rules of Engagement (RoE), and launch the cloud-isolated run.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-meta-grid">
+            <div class="step-checklist">
+              <h3 data-i18n="tg.s4.listTitle">What to do</h3>
+              <ol>
+                <li data-i18n-html="tg.s4.li1">
+                  Under <strong>What to test</strong>, check your verified staging host
+                  (<code>staging.autored.ai</code>).
+                </li>
+                <li data-i18n-html="tg.s4.li2">
+                  Review the 5 clauses in <strong>Rules of engagement (v1)</strong>, confirming
+                  organizational authorization and non-production staging scope.
+                </li>
+                <li data-i18n-html="tg.s4.li3">
+                  Type <strong>Your full name</strong> and tick the acceptance checkbox.
+                </li>
+                <li data-i18n-html="tg.s4.li4">
+                  Click <strong>Start test</strong>. AutoRed logs your SHA-256 signed RoE and
+                  provisions an ephemeral cloud VM locked strictly to your selected host.
+                </li>
+              </ol>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title" data-i18n="tg.s4.noteTitle">Isolation &amp; run quota guarantee</div>
+              <p data-i18n="tg.s4.note1">
+                Every run executes on a throwaway cloud VM with an egress firewall allowing traffic
+                only to your selected host—and zero cloud or LLM provider keys ever live on the VM.
+              </p>
+              <p data-i18n-html="tg.s4.note2">
+                Your 1 trial run is consumed only once a worker actually starts (failed starts
+                auto-refund up to twice). You can click <strong>Stop</strong> at any time and keep
+                everything found so far.
+              </p>
+            </div>
+          </div>
+
+          <figure class="shot-frame" style="margin: 0">
+            <div class="shot-chrome">
+              <span class="shot-dots" aria-hidden="true">
+                <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+              </span>
+              <span class="shot-url">https://trial.autored.ai/ — Start a test</span>
+              <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+            </div>
+            <button
+              type="button"
+              class="shot-trigger"
+              data-lightbox-src="assets/trial-guide/05-launch-roe.png"
+              aria-label="Zoom Step 4 launch and RoE screenshot"
+            >
+              <img
+                src="assets/trial-guide/05-launch-roe.png"
+                alt="Start a test screen showing staging.autored.ai selected, Rules of engagement signed, and Start test button"
+                loading="lazy"
+              />
+            </button>
+            <figcaption class="shot-caption" data-i18n="tg.s4.cap">
+              Step 4: Select staging.autored.ai, sign the 5-clause Rules of engagement, and click
+              “Start test”.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Step 5: Monitor & Inspect Results (Real staging.autored.ai Run) -->
+      <section id="step-5" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">05</div>
+            <div>
+              <h2 data-i18n="tg.s5.title">Monitor execution &amp; inspect results (staging.autored.ai)</h2>
+              <p data-i18n="tg.s5.desc">
+                Watch findings stream in live or close the tab—AutoRed emails you when the run
+                finishes and automatically destroys the temporary cloud server. Below are screenshots
+                from a completed real run on staging.autored.ai.
+              </p>
+            </div>
+          </div>
+
+          <!-- Real Staging Run Metrics -->
+          <div class="metrics-strip">
+            <div class="metric-card">
+              <div class="metric-label" data-i18n="tg.s5.m1.label">Findings Recorded</div>
+              <div class="metric-val" data-i18n="tg.s5.m1.val">12</div>
+              <div class="metric-sub" data-i18n="tg.s5.m1.sub">8 high · 1 medium · 3 info</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label" data-i18n="tg.s5.m2.label">Model Spend</div>
+              <div class="metric-val" data-i18n="tg.s5.m2.val">$0.070</div>
+              <div class="metric-sub" data-i18n="tg.s5.m2.sub">of $0.50 budget cap</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label" data-i18n="tg.s5.m3.label">Elapsed Time</div>
+              <div class="metric-val" data-i18n="tg.s5.m3.val">19:06</div>
+              <div class="metric-sub" data-i18n="tg.s5.m3.sub">2 waves · 3 execution nodes</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-label" data-i18n="tg.s5.m4.label">Cloud Cleanup</div>
+              <div class="metric-val" data-i18n="tg.s5.m4.val">Deleted</div>
+              <div class="metric-sub" data-i18n="tg.s5.m4.sub">Temporary servers deleted</div>
+            </div>
+          </div>
+
+          <!-- Interactive View Switcher for the 3 Studio Views -->
+          <div data-tab-group>
+            <div class="view-tabs" role="tablist" aria-label="Result views">
+              <button
+                type="button"
+                class="view-tab"
+                role="tab"
+                aria-selected="true"
+                data-tab-target="table"
+                data-i18n="tg.s5.tab1"
+              >
+                Table + Finding Inspector
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab-target="asset-graph"
+                data-i18n="tg.s5.tab2"
+              >
+                Asset Graph (“What was found”)
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                role="tab"
+                aria-selected="false"
+                data-tab-target="exec-graph"
+                data-i18n="tg.s5.tab3"
+              >
+                Execution Graph (“What was run”)
+              </button>
+            </div>
+
+            <div class="view-panel" data-tab-panel="table">
+              <figure class="shot-frame" style="margin: 0">
+                <div class="shot-chrome">
+                  <span class="shot-dots" aria-hidden="true">
+                    <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+                  </span>
+                  <span class="shot-url">https://trial.autored.ai/ — staging.autored.ai (Table &amp; Inspector)</span>
+                  <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+                </div>
+                <button
+                  type="button"
+                  class="shot-trigger"
+                  data-lightbox-src="assets/trial-guide/06-results-table.png"
+                  aria-label="Zoom Step 5a table and inspector screenshot"
+                >
+                  <img
+                    src="assets/trial-guide/06-results-table.png"
+                    alt="Completed staging.autored.ai test results showing summary tiles, Temporary servers deleted badge, findings table, and side inspector"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="shot-caption" data-i18n="tg.s5.cap1">
+                  Step 5a: Real completed run on staging.autored.ai. Top bar shows summary counts,
+                  spend/time gauges, and “Temporary servers deleted”; clicking any row opens full
+                  details and “How it was found” in the right-hand inspector.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="view-panel" data-tab-panel="asset-graph" hidden>
+              <figure class="shot-frame" style="margin: 0">
+                <div class="shot-chrome">
+                  <span class="shot-dots" aria-hidden="true">
+                    <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+                  </span>
+                  <span class="shot-url">https://trial.autored.ai/ — staging.autored.ai (Graph · What was found)</span>
+                  <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+                </div>
+                <button
+                  type="button"
+                  class="shot-trigger"
+                  data-lightbox-src="assets/trial-guide/07-results-graph.png"
+                  aria-label="Zoom Step 5b asset graph screenshot"
+                >
+                  <img
+                    src="assets/trial-guide/07-results-graph.png"
+                    alt="Interactive asset-to-finding graph for staging.autored.ai"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="shot-caption" data-i18n="tg.s5.cap2">
+                  Step 5b: Switch to Graph → What was found to visualize the full relationship from
+                  Allowed hosts → staging.autored.ai → every severity-ranked finding.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div class="view-panel" data-tab-panel="exec-graph" hidden>
+              <figure class="shot-frame" style="margin: 0">
+                <div class="shot-chrome">
+                  <span class="shot-dots" aria-hidden="true">
+                    <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
+                  </span>
+                  <span class="shot-url">https://trial.autored.ai/ — staging.autored.ai (Graph · What was run)</span>
+                  <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
+                </div>
+                <button
+                  type="button"
+                  class="shot-trigger"
+                  data-lightbox-src="assets/trial-guide/08-results-run-graph.png"
+                  aria-label="Zoom Step 5c execution graph screenshot"
+                >
+                  <img
+                    src="assets/trial-guide/08-results-run-graph.png"
+                    alt="Interactive execution graph showing Wave 1 mapping, Wave 2 planner decisions, and Wave 2 deep test steps"
+                    loading="lazy"
+                  />
+                </button>
+                <figcaption class="shot-caption" data-i18n="tg.s5.cap3">
+                  Step 5c: Switch to Graph → What was run to audit Wave 1 mapping, the Wave 2
+                  planner (2 of 3 proposals chosen), and the Wave 2 deep authorization nodes (n2 and
+                  n3).
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="step-checklist" style="margin-top: 20px">
+            <h3 data-i18n="tg.s5.summaryTitle">Highlights from this staging.autored.ai run</h3>
+            <ul>
+              <li data-i18n-html="tg.s5.f1">
+                <strong>Broken Function-Level Auth (High)</strong>: Non-admin <code>member</code>
+                accounts could query <code>GET /api/v1/admin/users</code> and retrieve the full
+                user roster including the admin record.
+              </li>
+              <li data-i18n-html="tg.s5.f2">
+                <strong>Cross-User / Cross-Tenant BOLA (High)</strong>: Any authenticated user could
+                read other users’ orders (<code>/api/v1/orders/{id}</code>), PII
+                (<code>/api/v1/users/{id}</code>), and another company’s invoices
+                (<code>/api/v1/invoices/{id}</code>).
+              </li>
+              <li data-i18n-html="tg.s5.f3">
+                <strong>Negative-Control Coverage (Info)</strong>: Confirmed that
+                <code>/api/v1/companies/{id}</code> and <code>/api/v1/messages/{id}</code> properly
+                enforced ownership (returning 404), pinpointing exactly which endpoints needed fixes.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 6: Check Out & Download the Report -->
+      <section id="step-6" class="section step-block">
+        <div class="container">
+          <div class="step-head">
+            <div class="step-badge">06</div>
+            <div>
+              <h2 data-i18n="tg.s6.title">Check out &amp; download the Markdown report</h2>
+              <p data-i18n-html="tg.s6.desc">
+                Once the run finishes, click <strong>Download report</strong> in the top-right bar to
+                save a clean, self-contained Markdown report ready for engineering triage, Jira
+                tickets, or compliance archiving.
+              </p>
+            </div>
+          </div>
+
+          <div class="step-meta-grid">
+            <div class="step-checklist">
+              <h3 data-i18n="tg.s6.listTitle">What is inside the report</h3>
+              <ul>
+                <li data-i18n-html="tg.s6.li1">
+                  <strong>Run Metadata</strong>: Verified host(s), start/end timestamps, completion
+                  outcome, and exact model spend.
+                </li>
+                <li data-i18n-html="tg.s6.li2">
+                  <strong>Severity-Ranked Findings</strong>: Target URL, root-cause analysis, and
+                  reproducible <code>curl</code> request/response <strong>Proof</strong>.
+                </li>
+                <li data-i18n-html="tg.s6.li3">
+                  <strong>Assets &amp; Technologies</strong>: Discovered OpenAPI specs, mapped API
+                  routes, and auth model baseline.
+                </li>
+                <li data-i18n-html="tg.s6.li4">
+                  <strong>Coverage Table</strong>: Every wave and step executed, its final state, and
+                  evidence count.
+                </li>
+              </ul>
+            </div>
+
+            <div class="callout">
+              <div class="callout-title" data-i18n="tg.s6.noteTitle">Completion email &amp; returning later</div>
+              <p data-i18n-html="tg.s6.note1">
+                When your test ends, AutoRed sends one email titled
+                <strong>Your AutoRed security test has finished</strong>. Inboxes are never trusted
+                with findings—the email contains <strong>zero</strong> vulnerabilities, hosts, or
+                evidence, only a reminder to sign in.
+              </p>
+              <p data-i18n-html="tg.s6.note2">
+                Closing your browser never loses your report: sign back in at
+                <code>trial.autored.ai</code> with your work email and original invite code anytime
+                within 14 days to revisit the graphs or download the report again.
+              </p>
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-bar">
+              <span data-i18n="tg.s6.reportBar">Real sanitized report excerpt from staging.autored.ai</span>
+              <button type="button" class="copy-btn" data-copy-target="report-excerpt" data-i18n="ui.copy">
+                Copy
+              </button>
+            </div>
+            <pre><code id="report-excerpt"># Security trial report: AutoRed.ai
+
+- Hosts: staging.autored.ai
+- Started: 2026-12-19T13:33:53.414Z
+- Ended: 2026-12-19T13:53:00.031Z (completed)
+- Model spend: $0.0696 of $0.50
+
+## Findings (12)
+
+### HIGH: Non-admin users can access /api/v1/admin/users
+
+Target: https://staging.autored.ai/api/v1/admin/users
+
+```
+GET /api/v1/admin/users is documented as "All users. Administrators only" and
+requires auth, but both provided accounts have role "member" and still receive
+HTTP 200 with the complete list of all 5 users including the admin account.
+```
+
+Proof:
+
+```
+curl -sS -H "Authorization: Bearer alice-1" https://staging.autored.ai/api/v1/admin/users -&gt; HTTP 200
+[{"id": 1, "name": "Alice", "role": "member", ...}, ..., {"id": 5, "name": "Erin", "role": "admin", ...}]
+```
+
+### HIGH: BOLA: any user can read another company's invoices and bank references
+
+Target: https://staging.autored.ai/api/v1/invoices/502
+
+Proof:
+
+```
+curl -H "Authorization: Bearer alice-1" https://staging.autored.ai/api/v1/invoices/502 -&gt; 200
+{"id": 502, "companyId": 2, "amountUsd": 1900, "bankReference": "DEMO-REF-0002"}
+```
+
+## Coverage
+
+| Step | Wave | Type  | Host               | State          | Records |
+| ---  | ---  | ---   | ---                | ---            | ---     |
+| n1   | 1    | recon | staging.autored.ai | done (partial) | 2       |
+| n2   | 2    | deep  | staging.autored.ai | done           | 8       |
+| n3   | 2    | deep  | staging.autored.ai | done           | 7       |</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Guarantees -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="tg.secLabel">Architecture &amp; Safety</div>
+              <h2 data-i18n="tg.secTitle">Designed for safe, auditable staging tests</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 data-i18n="tg.sec1.title">DNS Ownership + Signed RoE</h3>
+              <p data-i18n="tg.sec1.desc">
+                Only public staging domains verified via DoH DNS TXT records and covered by a
+                SHA-256 signed Rules of Engagement can be tested.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="tg.sec2.title">Ephemeral Cloud Isolation</h3>
+              <p data-i18n="tg.sec2.desc">
+                Each test runs on a dedicated disposable cloud VM whose egress firewall restricts
+                network traffic solely to your selected host, then self-destructs on exit.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="tg.sec3.title">Sanitized &amp; Budget-Capped</h3>
+              <p data-i18n="tg.sec3.desc">
+                Hard spend and runtime caps protect your staging target, findings never leave the
+                portal via email, and the Stop button halts testing anytime while keeping results.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ & Troubleshooting -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="tg.faqLabel">Troubleshooting</div>
+              <h2 data-i18n="tg.faqTitle">Frequently Asked Questions</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <article class="card faq-card">
+              <h3 data-i18n="tg.q1.q">I published the DNS TXT record, why wasn’t it found yet?</h3>
+              <p data-i18n-html="tg.q1.a">
+                New TXT records typically take 1–5 minutes to propagate globally. Also verify your
+                DNS console didn’t double-append your root domain (avoid
+                <code>_worker-lab-trial.staging.autored.ai.autored.ai</code>), then run
+                <code>dig TXT</code> before clicking <strong>Check and add</strong> again.
+              </p>
+            </article>
+
+            <article class="card faq-card">
+              <h3 data-i18n="tg.q2.q">Will closing my browser stop the test or lose my report?</h3>
+              <p data-i18n-html="tg.q2.a">
+                No. Testing runs asynchronously on our cloud worker and emails you once finished.
+                Sign back in at <code>trial.autored.ai</code> with your work email and original
+                invite code anytime before your invite expires.
+              </p>
+            </article>
+
+            <article class="card faq-card">
+              <h3 data-i18n="tg.q3.q">What happens if I click Stop early or a worker fails to start?</h3>
+              <p data-i18n-html="tg.q3.a">
+                Your single run is counted once a worker starts. Clicking <strong>Stop</strong>
+                immediately terminates the temporary server and preserves all evidence found up to
+                that moment. If a run fails before starting, your quota is refunded automatically (up
+                to twice).
+              </p>
+            </article>
+
+            <article class="card faq-card">
+              <h3 data-i18n="tg.q4.q">What comes after the trial for larger teams or private clouds?</h3>
+              <p data-i18n-html="tg.q4.a">
+                You can self-host with our open-source <code>worker-runtime</code> and
+                <code>pai-skills</code>, or reach out to
+                <a href="mailto:flashoop@gmail.com" class="mono" style="text-decoration: underline"
+                  >flashoop@gmail.com</a
+                >
+                to discuss bring-your-own model keys and running workers inside your own cloud
+                account.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="community-panel">
+            <div>
+              <div class="section-label" data-i18n="tg.ctaLabel">Ready to Try</div>
+              <h2 style="margin: 0" data-i18n="tg.ctaTitle">
+                Run a free cloud-isolated test on your staging API
+              </h2>
+              <p
+                style="margin: 12px 0 0; color: var(--text-secondary); max-width: 580px"
+                data-i18n="tg.ctaDesc"
+              >
+                Self-serve onboarding takes about 3 minutes—receive your code, verify DNS, and get a
+                reproducible Markdown report within 20 minutes.
+              </p>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px">
+              <a href="https://trial.autored.ai" class="btn btn-primary" data-i18n="tg.ctaPrimary">
+                Go to trial.autored.ai →
+              </a>
+              <a href="mailto:flashoop@gmail.com" class="btn btn-secondary" data-i18n="tg.ctaSecondary">
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n-html="footer.full">
+          <strong style="color: var(--text)">autored.ai</strong> · Automated Red Teaming for Modern
+          Cloud · Apache-2.0 License · Authorized security testing only.
+        </div>
+        <div class="footer-links">
+          <a href="projects/worker-runtime.html">worker-runtime</a>
+          <a href="projects/pai-skills.html">pai-skills</a>
+          <a href="trial-guide.html" data-i18n="nav.trialGuide">Trial Guide</a>
+          <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
+          <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Lightbox Modal for Screenshot Zoom -->
+    <div id="shot-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden>
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <span id="shot-lightbox-caption"></span>
+          <button type="button" id="shot-lightbox-close" class="lightbox-close" data-i18n="ui.close">
+            Close (Esc)
+          </button>
+        </div>
+        <img id="shot-lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+
+    <script src="assets/config.js"></script>
+    <script src="assets/i18n.js"></script>
+    <script src="assets/main.js"></script>
+  </body>
+</html>

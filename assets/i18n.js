@@ -23,17 +23,26 @@ window.SITE_I18N = {
         description:
           "面向 autored.ai 授权安全智能体的开源 PAI 技能规范、零依赖加载器与安全检查器，以及社区技能库。",
       },
+      "trial-guide": {
+        title: "试用接入与报告指南 — autored.ai",
+        description:
+          "完整客户试用流程说明：申请试用、接收邀请码邮件、完成 DNS TXT 归属校验、添加 staging 域名并签署授权协议、运行云端隔离测试并导出报告。",
+      },
     },
 
     strings: {
       // Shared navigation & actions
       "nav.projects": "项目",
+      "nav.trialGuide": "试用指南",
       "nav.contribute": "参与贡献",
       "nav.joinUs": "加入我们",
       "nav.applyNow": "立即申请",
+      "nav.startTrial": "开始试用",
       "nav.home": "首页",
       "ui.copied": "已复制",
       "ui.copy": "复制",
+      "ui.zoom": "点击放大",
+      "ui.close": "关闭 (Esc)",
       "ui.themeToLight": "切换到浅色模式",
       "ui.themeToDark": "切换到深色模式",
       "ui.langToZh": "切换为中文",
@@ -267,6 +276,184 @@ window.SITE_I18N = {
       "ps.ctaDesc":
         "添加 <code>skills/&lt;name&gt;/SKILL.md</code>，运行 <code>bun run skill-lint &amp;&amp; bun test</code>，然后提交 Pull Request。",
       "ps.prevBtn": "上一个：worker-runtime",
+
+      // trial-guide.html & home link
+      "home.trialGuide": "查看试用流程",
+      "tg.eyebrow": "自助试用 · 云端隔离",
+      "tg.subline": "端到端客户接入与测试流程",
+      "tg.h1": "从试用申请到安全报告，完整 6 步接入指南。",
+      "tg.lead":
+        "本指南使用 <code>staging.autored.ai</code> 上一次完整的真实试用测试过程与结果截图，演示如何申请试用、接收邀请码、通过 DNS TXT 校验域名归属、签署授权协议启动云端测试，并导出可复现的 Markdown 报告。",
+      "tg.ctaPortal": "打开试用入口 →",
+      "tg.ctaStep1": "从第 1 步开始阅读 ↓",
+      "tg.meta1": "1 次免费完整测试",
+      "tg.meta2": "$0.50 模型预算上限",
+      "tg.meta3": "20 分钟测试时限",
+      "tg.meta4": "一次性隔离云虚拟机",
+
+      "tg.p1.title": "申请试用",
+      "tg.p1.sub": "提交公司与企业邮箱",
+      "tg.p2.title": "接收邀请码",
+      "tg.p2.sub": "查收邮件并一键登录",
+      "tg.p3.title": "DNS TXT 校验",
+      "tg.p3.sub": "验证 staging 域名归属",
+      "tg.p4.title": "选择主机与授权",
+      "tg.p4.sub": "签署 RoE 并启动测试",
+      "tg.p5.title": "查看测试结果",
+      "tg.p5.sub": "表格、详情与双图谱",
+      "tg.p6.title": "导出报告",
+      "tg.p6.sub": "下载 Markdown 完整报告",
+
+      // Step 1
+      "tg.s1.title": "申请试用（Request a trial）",
+      "tg.s1.desc":
+        "访问 <code>https://trial.autored.ai</code>，点击 <strong>Request a trial</strong>，使用公司企业邮箱提交试用申请。",
+      "tg.s1.listTitle": "操作步骤",
+      "tg.s1.li1": "在登录页点击 <strong>Request a trial</strong> 切换到自助申请表单。",
+      "tg.s1.li2": "填写 <strong>Company</strong>（公司名称）与 <strong>Work email</strong>（企业工作邮箱）。",
+      "tg.s1.li3": "点击 <strong>Email me an invitation</strong>；页面会提示前往收件箱查收邀请邮件。",
+      "tg.s1.li4": "如果只想先看效果，也可以直接点击下方 <strong>View Demo</strong> 浏览内置录制演示。",
+      "tg.s1.noteTitle": "企业邮箱与防滥用限制",
+      "tg.s1.note1":
+        "仅支持企业工作邮箱（不接受 gmail、outlook、qq、163 等公共个人邮箱）。每个企业域名 30 天内最多申请 2 次试用。",
+      "tg.s1.note2":
+        "提交申请后不会立即创建授权额度，只有在你真正使用邮件中的邀请码登录后，系统才会激活试用额度。",
+      "tg.s1.cap":
+        "图 1：在 trial.autored.ai 填写公司名称与企业工作邮箱，点击“Email me an invitation”发送邀请码。",
+
+      // Step 2
+      "tg.s2.title": "接收邮件邀请码并登录激活",
+      "tg.s2.desc":
+        "几秒内你的企业邮箱会收到一封标题为 <strong>Your AutoRed security trial</strong> 的纯文本邮件，包含一键登录链接与备用邀请码。",
+      "tg.s2.listTitle": "操作步骤",
+      "tg.s2.li1": "在收件箱找到来自 AutoRed Trial 的邀请邮件（请保留此邮件，后续复查报告仍使用同一邀请码）。",
+      "tg.s2.li2": "点击邮件中的 <code>https://trial.autored.ai/#invite=...</code> 链接，邀请码会自动填入输入框。",
+      "tg.s2.li3": "输入同一 <strong>Work email</strong>，点击 <strong>Continue</strong> 完成首次激活与登录。",
+      "tg.s2.noteTitle": "隐私与有效期说明",
+      "tg.s2.note1":
+        "邀请码放在 URL Fragment（<code>#invite=...</code>）中，由浏览器前端读取后立即从地址栏移除，绝不会出现在服务端访问日志或 Referer 中。",
+      "tg.s2.note2":
+        "首次邀请链接有效期为 <strong>7 天</strong>；激活后试用有效期为 <strong>14 天</strong>，期间可随时用同一邀请码重新登录查看与下载报告。",
+      "tg.s2.cap1":
+        "图 2a：企业邮箱收到的纯文本邀请邮件，附带一键激活链接与备用邀请码。",
+      "tg.s2.cap2":
+        "图 2b：打开邀请链接后自动填充 Invite code，输入企业邮箱并点击 Continue 登录。",
+
+      // Step 3
+      "tg.s3.title": "添加 Staging Host 并完成 DNS TXT 校验",
+      "tg.s3.desc":
+        "所有云端测试仅允许针对你自己拥有控制权的测试/预发域名。通过发布一条 DNS TXT 记录即可完成所有权证明。",
+      "tg.s3.listTitle": "操作步骤",
+      "tg.s3.li1": "在 <strong>Add your staging API</strong> 卡片中输入精确的公网主机名，例如 <code>staging.autored.ai</code>（不含 <code>https://</code>、路径、端口或通配符，且必须具有公网 IPv4 A 记录）。",
+      "tg.s3.li2": "点击 <strong>Get the DNS record</strong>，系统会生成唯一且确定性的 TXT 校验记录：<code>_worker-lab-trial.&lt;host&gt;</code>。",
+      "tg.s3.li3": "使用 <strong>Copy</strong> 按钮复制 Name 和 Value，在你的 DNS 控制台（Cloudflare、Route 53、阿里云 DNS 等）添加该 TXT 记录。",
+      "tg.s3.li4": "生效后返回页面点击 <strong>Check and add</strong>；校验通过后主机立即锁定到你的试用授权中（最多可添加 3 个 staging 主机）。",
+      "tg.s3.noteTitle": "DNS 控制台填写提示",
+      "tg.s3.note1":
+        "多数 DNS 控制台会自动在主机记录末尾补全根域名：例如对于 <code>staging.autored.ai</code>，在 Cloudflare/阿里云 DNS 中主机名只需填写 <code>_worker-lab-trial.staging</code>。",
+      "tg.s3.note2":
+        "你可以安全关闭此页面等待 DNS 生效——同一主机每次生成的校验值相同。系统通过 Cloudflare / Google DNS-over-HTTPS（DoH）实时验证。",
+      "tg.s3.cmdBar": "本地核对 DNS TXT 生效状态（可选）",
+      "tg.s3.cap":
+        "图 3：填写 staging.autored.ai 并获取专属 DNS TXT 记录，在 DNS 控制台发布后点击“Check and add”完成归属验证。",
+
+      // Step 4
+      "tg.s4.title": "选择 Staging Host、签署授权协议并启动测试",
+      "tg.s4.desc":
+        "域名验证通过后会出现在 <strong>Start a test</strong> 列表中。勾选目标主机、签署电子版测试授权协议（RoE）即可一键启动云端测试。",
+      "tg.s4.listTitle": "操作步骤",
+      "tg.s4.li1": "在 <strong>What to test</strong> 下方勾选已通过 DNS 校验的 <code>staging.autored.ai</code>。",
+      "tg.s4.li2": "阅读 <strong>Rules of engagement (v1)</strong> 授权条款，确认该主机为非生产环境且已获组织授权。",
+      "tg.s4.li3": "在 <strong>Your full name</strong> 中输入你的姓名，并勾选同意条款复选框。",
+      "tg.s4.li4": "点击 <strong>Start test</strong>：系统将记录带 SHA-256 哈希的电子签章，并在云端拉起一次性隔离虚拟机开始执行。",
+      "tg.s4.noteTitle": "安全隔离与额度保障",
+      "tg.s4.note1":
+        "云端临时虚拟机启动即施加严格的出站白名单防火墙，仅允许访问你勾选的目标域名，且虚拟机内部不存放任何大模型或云厂商长期密钥。",
+      "tg.s4.note2":
+        "额度仅在云端 Worker 真正启动后扣减；如果启动前失败会自动退还额度（最多两次）。测试期间可随时点击 <strong>Stop</strong> 中止，已发现的证据全部保留。",
+      "tg.s4.cap":
+        "图 4：勾选已验证的 staging.autored.ai，阅读并签署 5 条 Rules of engagement 后点击“Start test”启动云端测试。",
+
+      // Step 5
+      "tg.s5.title": "实时观察测试并查看结果（staging.autored.ai 真实案例）",
+      "tg.s5.desc":
+        "测试通常运行约 15–20 分钟。你可以留在页面实时查看进度，也可以关闭浏览器——测试结束后系统会发送邮件提醒，并自动销毁临时云服务器。",
+      "tg.s5.m1.label": "发现安全问题",
+      "tg.s5.m1.val": "12 项",
+      "tg.s5.m1.sub": "8 高危 · 1 中危 · 3 信息",
+      "tg.s5.m2.label": "实际模型消耗",
+      "tg.s5.m2.val": "$0.070",
+      "tg.s5.m2.sub": "预算上限 $0.50",
+      "tg.s5.m3.label": "测试耗时",
+      "tg.s5.m3.val": "19:06",
+      "tg.s5.m3.sub": "2 轮 Wave · 3 个执行节点",
+      "tg.s5.m4.label": "云端环境清理",
+      "tg.s5.m4.val": "已销毁",
+      "tg.s5.m4.sub": "Temporary servers deleted",
+      "tg.s5.tab1": "表格与证据详情（Table + Inspector）",
+      "tg.s5.tab2": "资产与漏洞图谱（What was found）",
+      "tg.s5.tab3": "执行与规划图谱（What was run）",
+      "tg.s5.cap1":
+        "图 5a：staging.autored.ai 真实完成页面。顶部展示汇总卡片、预算/耗时进度条与“Temporary servers deleted”状态；点击任意漏洞行可在右侧 Inspector 查看详情与复现步骤。",
+      "tg.s5.cap2":
+        "图 5b：切换到 Graph → What was found，可直观查看从授权范围、staging.autored.ai 主机到全部高/中危漏洞与信息记录的关联图谱。",
+      "tg.s5.cap3":
+        "图 5c：切换到 Graph → What was run，可完整回溯 Wave 1 侦察测绘、Wave 2 Planner 规划决策（3 选 2）与深度权限测试节点（n2、n3）。",
+      "tg.s5.summaryTitle": "本次 staging.autored.ai 测试核心发现",
+      "tg.s5.f1": "<strong>垂直越权（High）</strong>：普通 <code>member</code> 账号可直接请求 <code>GET /api/v1/admin/users</code> 获取全量用户列表与管理员信息。",
+      "tg.s5.f2": "<strong>水平越权 / BOLA（High）</strong>：任意登录用户可跨账号读取他人订单（<code>/api/v1/orders/{id}</code>）、个人 PII（<code>/api/v1/users/{id}</code>）及跨租户发票（<code>/api/v1/invoices/{id}</code>）。",
+      "tg.s5.f3": "<strong>负向对照覆盖（Info）</strong>：同时验证了 <code>/api/v1/companies/{id}</code> 与 <code>/api/v1/messages/{id}</code> 正确执行了归属校验（返回 404），精准定位问题接口。",
+
+      // Step 6
+      "tg.s6.title": "查看并导出完整 Markdown 安全报告",
+      "tg.s6.desc":
+        "测试结束后，点击结果页右上角的 <strong>Download report</strong> 即可导出结构化的 Markdown 报告，方便直接归档、提交 Jira/GitHub Issue 或分享给研发团队修复。",
+      "tg.s6.listTitle": "报告包含内容",
+      "tg.s6.li1": "<strong>运行元数据</strong>：目标主机、开始/结束时间、结束状态（completed）以及精确模型花费。",
+      "tg.s6.li2": "<strong>按严重级别排序的 Findings</strong>：包含目标 URL、详细分析以及可直接复现的 <code>curl</code> 请求与响应 <strong>Proof</strong>。",
+      "tg.s6.li3": "<strong>资产与技术栈清单</strong>：已识别的 OpenAPI 规范、接口路径与认证机制。",
+      "tg.s6.li4": "<strong>覆盖度表格（Coverage）</strong>：按 Wave 与 Step 列出每个节点的执行状态与证据数量。",
+      "tg.s6.noteTitle": "完工邮件与二次回看",
+      "tg.s6.note1":
+        "测试结束时系统会向你的企业邮箱发送标题为 <strong>Your AutoRed security test has finished</strong> 的通知邮件——邮件正文<strong>绝不包含</strong>任何漏洞详情、目标域名或敏感证据，仅提示你回到控制台查看。",
+      "tg.s6.note2":
+        "即使关闭了浏览器，在 14 天有效期内随时使用同一企业邮箱和原始邀请码登录 <code>trial.autored.ai</code>，即可重新浏览图谱或再次下载报告。",
+      "tg.s6.reportBar": "staging.autored.ai 真实导出报告节选（已由 trial gateway 过滤脱敏）",
+
+      // Security Guarantees & FAQ
+      "tg.secLabel": "架构与安全保障",
+      "tg.secTitle": "为什么可以放心测试你的 Staging 环境",
+      "tg.sec1.title": "DNS 归属校验 + 电子授权",
+      "tg.sec1.desc":
+        "只有通过 DoH DNS TXT 验证并由授权人签署 RoE 的公网预发域名才能启动测试，杜绝误测与越界。",
+      "tg.sec2.title": "一次性云端隔离虚拟机",
+      "tg.sec2.desc":
+        "每次测试在独立云 VM 上运行，出站防火墙严格锁定目标主机，任务完成即销毁并展示确认状态。",
+      "tg.sec3.title": "脱敏输出与预算熔断",
+      "tg.sec3.desc":
+        "受限于硬性模型预算与时间上限，不向邮件泄漏任何结果，且可随时一键 Stop 中止并保留已有发现。",
+
+      "tg.faqLabel": "常见问题",
+      "tg.faqTitle": "接入与排查 FAQ",
+      "tg.q1.q": "DNS TXT 记录添加了但提示未找到怎么办？",
+      "tg.q1.a":
+        "新添加的 TXT 记录通常需要 1–5 分钟全球生效。同时检查 DNS 控制台是否自动追加了主域名（避免出现 <code>_worker-lab-trial.staging.autored.ai.autored.ai</code> 重复后缀），可用 <code>dig TXT</code> 确认后再点 <strong>Check and add</strong>。",
+      "tg.q2.q": "关闭网页后测试会中断吗？报告会丢失吗？",
+      "tg.q2.a":
+        "不会。测试在云端异步执行，结束后会发送邮件提醒。在邀请有效期内，随时用同一工作邮箱和邀请码登录 <code>trial.autored.ai</code> 即可查看结果并下载报告。",
+      "tg.q3.q": "试用只支持 1 次运行，如果中途手动停止会怎样？",
+      "tg.q3.a":
+        "当云端 Worker 启动时即计为 1 次运行；如果点击 <strong>Stop</strong>，系统会立即回收虚拟机并保留已记录的所有发现。若在 Worker 启动前就因环境原因失败，系统会自动退还次数（最多 2 次）。",
+      "tg.q4.q": "试用之后想接入更多资产或私有云部署怎么办？",
+      "tg.q4.a":
+        "你可以直接使用我们开源的 <code>worker-runtime</code> 与 <code>pai-skills</code> 自建控制平面，或邮件联系 <a href=\"mailto:flashoop@gmail.com\" class=\"mono\" style=\"text-decoration: underline\">flashoop@gmail.com</a> 探讨自带模型密钥（BYO Key）与自有云账号部署方案。",
+
+      "tg.ctaLabel": "准备开始",
+      "tg.ctaTitle": "在你的 Staging API 上跑一次免费自动化红队测试",
+      "tg.ctaDesc":
+        "全程自助接入，约 3 分钟完成申请与 DNS 验证，20 分钟内获得带可复现 Proof 的完整安全报告。",
+      "tg.ctaPrimary": "前往 trial.autored.ai →",
+      "tg.ctaSecondary": "联系我们",
     },
   },
 };

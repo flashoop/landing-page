@@ -201,4 +201,55 @@
       window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     });
   }
+
+  // 6. Interactive view tabs (e.g. trial-guide.html Step 5)
+  document.querySelectorAll("[data-tab-group]").forEach((group) => {
+    const tabs = [...group.querySelectorAll("[data-tab-target]")];
+    const panels = [...group.querySelectorAll("[data-tab-panel]")];
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.getAttribute("data-tab-target");
+        tabs.forEach((b) => b.setAttribute("aria-selected", String(b === tab)));
+        panels.forEach((p) => {
+          p.hidden = p.getAttribute("data-tab-panel") !== target;
+        });
+      });
+    });
+  });
+
+  // 7. Screenshot click-to-zoom lightbox
+  const lightbox = document.getElementById("shot-lightbox");
+  const lightboxImg = document.getElementById("shot-lightbox-img");
+  const lightboxCap = document.getElementById("shot-lightbox-caption");
+  const lightboxClose = document.getElementById("shot-lightbox-close");
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  if (lightbox && lightboxImg && lightboxCap) {
+    document.querySelectorAll("[data-lightbox-src]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const src = trigger.getAttribute("data-lightbox-src");
+        const img = trigger.querySelector("img");
+        const fig = trigger.closest(".shot-frame");
+        const cap = fig?.querySelector(".shot-caption")?.textContent?.trim() ?? img?.alt ?? "";
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = img?.alt ?? cap;
+        lightboxCap.textContent = cap;
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    lightboxClose?.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+  }
 })();
