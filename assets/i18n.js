@@ -53,6 +53,7 @@ window.SITE_I18N = {
         "<strong>autored.ai</strong> 是一个面向现代云环境的开源自动化红队平台。我们维护可审计、零冗余的授权安全自动化基础组件——将临时云端 Worker 运行时与纯 Markdown 智能体技能规范相结合，专为隔离性、确定性与开放标准而设计。",
       "home.exploreProjects": "探索项目",
       "home.becomeContributor": "成为贡献者",
+      "home.applyTrial": "申请试用",
       "home.tracks": "开放方向：云端基础设施 · 沙箱智能体 · 信息收集技能 · 协议工具链",
 
       "home.projectsLabel": "活跃仓库",
