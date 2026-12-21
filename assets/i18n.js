@@ -23,6 +23,11 @@ window.SITE_I18N = {
         description:
           "面向 autored.ai 授权安全智能体的开源 PAI 技能规范、零依赖加载器与安全检查器，以及社区技能库。",
       },
+      askcyber: {
+        title: "askcyber — autored.ai",
+        description:
+          "面向蓝队加固、安全合规与红队个人笔记的极简开源安全知识库与蒸馏引擎——同时支持人类查阅与 AI Agent 检索。",
+      },
       "trial-guide": {
         title: "试用接入与报告指南 — autored.ai",
         description:
@@ -109,6 +114,7 @@ window.SITE_I18N = {
       "home.ac.tag2": "SQLite · FTS5 · Vec",
       "home.ac.tag3": "Agentic Search",
       "home.ac.tag4": "MIT / CC-BY-SA-4.0",
+      "home.ac.details": "查看详情 →",
       "home.ac.cta": "在线演示 ↗",
 
       "home.archLabel": "系统架构",
@@ -288,7 +294,63 @@ window.SITE_I18N = {
       "ps.ctaTitle": "有可复用的信息收集或报告流程吗？",
       "ps.ctaDesc":
         "添加 <code>skills/&lt;name&gt;/SKILL.md</code>，运行 <code>bun run skill-lint &amp;&amp; bun test</code>，然后提交 Pull Request。",
+      "ps.nextBtn": "下一个：askcyber",
       "ps.prevBtn": "上一个：worker-runtime",
+
+      // projects/askcyber.html
+      "ac.eyebrow": "MIT · CC-BY-SA-4.0 · Bun >= 1.4",
+      "ac.lead":
+        "面向蓝队加固、安全合规与红队个人笔记的极简开源安全知识库与蒸馏引擎——同时支持人类查阅与 AI Agent 检索。",
+      "ac.liveDemo": "在线演示 ↗",
+      "ac.viewGithub": "在 GitHub 查看 ↗",
+      "ac.contribBtn": "贡献安全笔记",
+      "ac.featLabel": "核心能力",
+      "ac.featTitle": "为人类查阅、AI Agent 与零冗余运维而设计",
+      "ac.f1.title": "三域安全知识库",
+      "ac.f1.desc":
+        "单一仓库清晰划分为 <code>blueteam</code>（加固与检测）、<code>compliance</code>（合规控制项与审计证据）与 <code>redteam</code>（红队个人战术笔记），并与本地 <code>kb/Private/</code> 隔离。",
+      "ac.f2.title": "双模检索（混合检索 + Agentic Search）",
+      "ac.f2.desc":
+        "面向人类提供单文件 Web UI（SQLite FTS5 含中文 Bigram + <code>BAAI/bge-m3</code> 语义向量）；同时编译纯 Markdown 的 <code>cards/</code> 目录树与 <code>INDEX.md</code>，让 AI Agent 零服务直接 <code>rg</code> / <code>glob</code> / <code>Read</code> 检索。",
+      "ac.f3.title": "自带 Key 清洗与蒸馏",
+      "ac.f3.desc":
+        "填入自己的 LLM 与 Embedding API Key（或 $0 离线启发式模式），自动折叠冗长扫描日志、出网前脱敏私网 IP 与密钥，输出泛化 <code>&lt;USER&gt;</code> / <code>&lt;PASS&gt;</code> 的 Agent-Ready 原子卡片。",
+      "ac.f4.title": "零停机公网只读发布",
+      "ac.f4.desc":
+        "原子 <code>publish</code> 仅导出公开活跃卡片至独立 <code>public-kb.sqlite</code>（剔除 <code>kb/Private/</code> 与原文片段）。<code>READONLY=1 serve</code> 在 5 秒内自动按 inode 热重载，内置单 IP 限流与查询向量缓存。",
+      "ac.mapLabel": "目录与数据模型",
+      "ac.mapTitle": "三域目录、双数据库与卡片树",
+      "ac.mapDesc":
+        "索引器对 <code>kb/</code> 严格只读，所有生成的数据库与 Markdown 卡片树均写入已 <code>.gitignore</code> 的 <code>./data/</code>。",
+      "ac.th.path": "路径",
+      "ac.th.scope": "作用域",
+      "ac.th.purpose": "用途说明",
+      "ac.m1.desc": "加固基线、检测规则、应急响应与验证命令",
+      "ac.m2.desc": "合规框架控制项（PCI-DSS、SOC 2、ISO 27001、MASVS）与审计证据",
+      "ac.m3.desc": "脱敏后的红队攻防思路、绕过模式与靶场笔记",
+      "ac.m4.desc": "本地私有笔记与原始笔记暂存区（已忽略，绝不导出）",
+      "ac.m5.desc": "供 READONLY=1 Web UI 与 HTTP API 使用的原子公网快照（无 rawExcerpt）",
+      "ac.m6.desc": "供 AI Agent 直接 rg / glob / Read 的 Agentic Search Markdown 目录树",
+      "ac.qsLabel": "快速开始",
+      "ac.qsTitle": "几分钟完成蒸馏与检索",
+      "ac.qsDesc":
+        "基于 Bun 构建，仅 3 个运行时依赖（<code>hono</code>、<code>zod</code>、<code>sqlite-vec</code>）。无 API Key 也可 $0 离线运行，填入自有 Key 即可获得完整 LLM 蒸馏与 <code>BAAI/bge-m3</code> 语义召回。",
+      "ac.safeLabel": "安全与质量",
+      "ac.safeTitle": "内置脱敏、隔离与 CI 质量门禁",
+      "ac.safe1.title": "出网前本地脱敏",
+      "ac.safe1.desc":
+        "在任何云端调用前自动清除 RFC1918 私网 IP（<code>&lt;TARGET_IP&gt;</code> / <code>&lt;ATTACKER_IP&gt;</code>）、PEM 私钥与 API Token，并对 LLM 输出执行二次脱敏。",
+      "ac.safe2.title": "公开与私有物理隔离",
+      "ac.safe2.desc":
+        "<code>kb/Private/</code> 已被 Git 忽略，并物理排除在 <code>public-kb.sqlite</code> 与 <code>data/public-cards/</code> 之外；导出时自动清空原文片段。",
+      "ac.safe3.title": "CI 质量与密钥门禁",
+      "ac.safe3.desc":
+        "每个 PR 自动运行 <code>bun test</code>、<code>tsc</code>、<code>audit</code> 与 <code>kb/Public/</code> 密钥扫描；合并后 5 分钟内自动同步上线。",
+      "ac.ctaLabel": "参与贡献",
+      "ac.ctaTitle": "把你的安全笔记洗成可复用的社区卡片",
+      "ac.ctaDesc":
+        "把原始笔记放入 <code>kb/Private/</code>，运行 <code>bun run src/cli.ts sync</code>，将复核干净的卡片移入 <code>kb/Public/&lt;domain&gt;/</code> 并提交 Pull Request。",
+      "ac.prevBtn": "上一个：pai-skills",
 
       // trial-guide.html & home link
       "home.trialGuide": "查看试用流程",

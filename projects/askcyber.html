@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>askcyber — autored.ai</title>
+    <meta
+      name="description"
+      content="Minimalist open-source security knowledge base & distillation engine for Blue Team hardening, Compliance, and personal Red Team notes — built for both human lookup and AI Agent search."
+    />
+    <link rel="icon" type="image/png" href="../assets/logo-mini.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body data-page="askcyber">
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="../index.html" class="brand" aria-label="autored.ai">
+          <span class="brand-logo-wrap">
+            <img
+              src="../assets/auto-red-log.png"
+              alt="autored.ai — Automated Red Teaming for Modern Cloud"
+              class="brand-logo"
+            />
+          </span>
+        </a>
+
+        <nav class="nav-links" data-nav-links aria-label="Primary">
+          <a href="../index.html#projects" data-i18n="nav.projects">Projects</a>
+          <a href="worker-runtime.html">worker-runtime</a>
+          <a href="pai-skills.html">pai-skills</a>
+          <a href="askcyber.html" class="active">askcyber</a>
+          <a href="../trial-guide.html" data-i18n="nav.trialGuide">Trial Guide</a>
+          <a href="../contribute.html" data-i18n="nav.contribute">Contribute</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch to light mode">
+            ☀
+          </button>
+          <button type="button" class="icon-btn lang-btn" data-lang-toggle aria-label="Switch to Chinese">
+            中
+          </button>
+          <a href="../contribute.html" class="btn btn-primary btn-sm" data-i18n="nav.joinUs">Join Us</a>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            data-menu-toggle
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero hero-compact">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="../index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <a href="../index.html#projects" data-i18n="nav.projects">Projects</a>
+            <span>/</span>
+            <span>askcyber</span>
+          </div>
+
+          <div class="hero-kicker">
+            <span class="status-badge">
+              <span class="status-dot"></span>
+              <span data-i18n="home.statusActive">Active Development</span>
+            </span>
+            <span class="eyebrow" data-i18n="ac.eyebrow">MIT · CC-BY-SA-4.0 · Bun &gt;= 1.4</span>
+          </div>
+
+          <h1>askcyber</h1>
+
+          <p class="hero-lead" data-i18n="ac.lead">
+            Minimalist open-source security knowledge base &amp; distillation engine for Blue Team
+            hardening, Compliance, and personal Red Team notes — built for both human lookup and AI
+            Agent search.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://askcyber.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              data-i18n="ac.liveDemo"
+            >
+              Live Demo ↗
+            </a>
+            <a
+              href="https://github.com/flashoop/askcyber"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              data-i18n="ac.viewGithub"
+            >
+              View on GitHub ↗
+            </a>
+            <a href="../contribute.html" class="btn btn-secondary" data-i18n="ac.contribBtn">
+              Contribute Notes
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="ac.featLabel">Features</div>
+              <h2 data-i18n="ac.featTitle">Built for humans, AI Agents, and zero-bloat operations</h2>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3 data-i18n="ac.f1.title">3-Domain Security Knowledge Base</h3>
+              <p data-i18n-html="ac.f1.desc">
+                One repository cleanly organized across <code>blueteam</code> (hardening &amp;
+                detection), <code>compliance</code> (controls &amp; audit evidence), and
+                <code>redteam</code> (personal tactic notes), with local <code>kb/Private/</code>
+                isolation.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="ac.f2.title">Dual-Mode Retrieval (Hybrid + Agentic)</h3>
+              <p data-i18n-html="ac.f2.desc">
+                Serves humans via a single-file Web UI backed by SQLite FTS5 (with CJK bigrams) +
+                <code>BAAI/bge-m3</code> cosine vectors, while compiling a plain Markdown
+                <code>cards/</code> tree + <code>INDEX.md</code> for zero-server AI Agent
+                <code>rg</code> / <code>glob</code> / <code>Read</code> search.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="ac.f3.title">BYOK Cleaning &amp; Distillation</h3>
+              <p data-i18n-html="ac.f3.desc">
+                Bring your own LLM &amp; Embedding API keys (or run at $0 offline heuristic mode) to
+                fold noisy scanner logs, redact private IPs/secrets before egress, and emit
+                Agent-Ready cards with generalized <code>&lt;USER&gt;</code> / <code>&lt;PASS&gt;</code>
+                placeholders.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="ac.f4.title">Zero-Downtime Public Publishing</h3>
+              <p data-i18n-html="ac.f4.desc">
+                Atomic <code>publish</code> exports active public cards into a standalone
+                <code>public-kb.sqlite</code> (stripping <code>kb/Private/</code> and raw excerpts).
+                <code>READONLY=1 serve</code> hot-reloads on inode swap within 5 seconds with per-IP
+                rate limiting and query-embedding caching.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Domains & Artifacts Table -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="ac.mapLabel">Repository &amp; Data Model</div>
+              <h2 data-i18n="ac.mapTitle">Domains, Databases &amp; Card Trees</h2>
+              <p class="section-desc" data-i18n-html="ac.mapDesc">
+                The indexer treats <code>kb/</code> as strictly read-only and writes all generated
+                databases and Markdown card trees into gitignored <code>./data/</code>.
+              </p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="ac.th.path">Path</th>
+                  <th data-i18n="ac.th.scope">Scope</th>
+                  <th data-i18n="ac.th.purpose">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>kb/Public/blueteam/</code></td>
+                  <td><code>public</code></td>
+                  <td data-i18n="ac.m1.desc">Hardening playbooks, detection rules, IR &amp; verification commands</td>
+                </tr>
+                <tr>
+                  <td><code>kb/Public/compliance/</code></td>
+                  <td><code>public</code></td>
+                  <td data-i18n="ac.m2.desc">Framework controls (PCI-DSS, SOC 2, ISO 27001, MASVS) &amp; audit evidence</td>
+                </tr>
+                <tr>
+                  <td><code>kb/Public/redteam/</code></td>
+                  <td><code>public</code></td>
+                  <td data-i18n="ac.m3.desc">Sanitized offensive tactics, bypass patterns, and lab write-ups</td>
+                </tr>
+                <tr>
+                  <td><code>kb/Private/</code></td>
+                  <td><code>personal</code></td>
+                  <td data-i18n="ac.m4.desc">Local private notes &amp; raw staging area (gitignored, never exported)</td>
+                </tr>
+                <tr>
+                  <td><code>data/public-kb.sqlite</code></td>
+                  <td><code>readonly</code></td>
+                  <td data-i18n="ac.m5.desc">Atomic public snapshot for READONLY=1 Web UI &amp; HTTP API (no rawExcerpt)</td>
+                </tr>
+                <tr>
+                  <td><code>data/public-cards/INDEX.md</code></td>
+                  <td><code>agentic</code></td>
+                  <td data-i18n="ac.m6.desc">Agentic Search Markdown tree (&lt;domain&gt;/&lt;phase&gt;/*.md) for rg / glob / Read</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Start + Dual-Mode Usage -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="ac.qsLabel">Quick Start</div>
+              <h2 data-i18n="ac.qsTitle">Distill &amp; search in minutes</h2>
+              <p class="section-desc" data-i18n-html="ac.qsDesc">
+                Built on Bun with only 3 runtime dependencies (<code>hono</code>, <code>zod</code>,
+                <code>sqlite-vec</code>). Runs at $0 offline without API keys, or plug in your own
+                keys for full LLM distillation and <code>BAAI/bge-m3</code> semantic recall.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="code-window">
+              <div class="code-bar">
+                <span>quickstart.sh</span>
+                <button type="button" class="copy-btn" data-copy-target="ac-quickstart-code" data-i18n="ui.copy">
+                  Copy
+                </button>
+              </div>
+              <pre><code id="ac-quickstart-code">git clone https://github.com/flashoop/askcyber.git
+cd askcyber &amp;&amp; bun install
+
+# Optional BYOK keys (runs at $0 offline if omitted)
+export SECKB_EMBED_API_KEY="..."
+export SECKB_LLM_API_KEY="..."
+
+# Audit, distill, publish &amp; serve locally
+bun run src/cli.ts audit
+bun run src/cli.ts sync
+bun run src/cli.ts publish
+READONLY=1 bun run src/cli.ts serve
+# Open http://127.0.0.1:4200/</code></pre>
+            </div>
+
+            <div class="code-window">
+              <div class="code-bar">
+                <span>api-and-agentic-search.sh</span>
+                <button type="button" class="copy-btn" data-copy-target="ac-search-code" data-i18n="ui.copy">
+                  Copy
+                </button>
+              </div>
+              <pre><code id="ac-search-code"># 1. Hybrid REST API (FTS5 + CJK bigrams + vector RRF)
+curl -s -X POST https://askcyber.io/api/search \
+  -H "content-type: application/json" \
+  -d '{
+    "query": "SSH brute-force detection",
+    "domain": "blueteam",
+    "topK": 5
+  }' | jq
+
+# 2. Agentic Search (zero server, zero embeddings)
+rg -il "sshd" data/public-cards/blueteam/
+ls data/public-cards/compliance/audit_evidence/</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Privacy & Quality Guarantees -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-label" data-i18n="ac.safeLabel">Safety &amp; Quality</div>
+              <h2 data-i18n="ac.safeTitle">Built-in redaction, isolation, and CI gates</h2>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3 data-i18n="ac.safe1.title">Pre-Egress Redaction</h3>
+              <p data-i18n-html="ac.safe1.desc">
+                Scrubs RFC1918 lab IPs (<code>&lt;TARGET_IP&gt;</code> / <code>&lt;ATTACKER_IP&gt;</code>),
+                PEM keys, and API tokens locally before any cloud call, plus a post-LLM redaction pass.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="ac.safe2.title">Public / Private Isolation</h3>
+              <p data-i18n-html="ac.safe2.desc">
+                <code>kb/Private/</code> is gitignored and physically excluded from
+                <code>public-kb.sqlite</code> and <code>data/public-cards/</code>. Raw excerpts are
+                stripped on export.
+              </p>
+            </div>
+            <div class="card">
+              <h3 data-i18n="ac.safe3.title">CI Quality &amp; Secret Gate</h3>
+              <p data-i18n-html="ac.safe3.desc">
+                Every PR runs <code>bun test</code>, <code>tsc</code>, <code>audit</code>, and a
+                secret scan over <code>kb/Public/</code>; merged PRs auto-sync live within 5 minutes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contribute CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="community-panel">
+            <div>
+              <div class="section-label" data-i18n="ac.ctaLabel">Contribute</div>
+              <h2 style="margin: 0" data-i18n="ac.ctaTitle">Turn your security notes into reusable community cards</h2>
+              <p style="margin: 8px 0 0; color: var(--text-secondary)" data-i18n-html="ac.ctaDesc">
+                Drop raw notes in <code>kb/Private/</code>, run <code>bun run src/cli.ts sync</code>,
+                move reviewed cards into <code>kb/Public/&lt;domain&gt;/</code>, and open a Pull Request.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap">
+              <a
+                href="https://askcyber.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                data-i18n="ac.liveDemo"
+              >
+                Live Demo ↗
+              </a>
+              <a href="pai-skills.html" class="btn btn-secondary" data-i18n="ac.prevBtn">
+                Previous: pai-skills
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div data-i18n-html="footer.compact">
+          <strong style="color: var(--text)">autored.ai</strong> · Automated Red Teaming for Modern
+          Cloud · Apache-2.0 License
+        </div>
+        <div class="footer-links">
+          <a href="../index.html" data-i18n="nav.home">Home</a>
+          <a href="worker-runtime.html">worker-runtime</a>
+          <a href="pai-skills.html">pai-skills</a>
+          <a href="../trial-guide.html" data-i18n="nav.trialGuide">Trial Guide</a>
+          <a href="../contribute.html" data-i18n="nav.contribute">Contribute</a>
+          <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/config.js"></script>
+    <script src="../assets/i18n.js"></script>
+    <script src="../assets/main.js"></script>
+  </body>
+</html>
