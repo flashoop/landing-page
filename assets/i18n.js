@@ -98,6 +98,19 @@ window.SITE_I18N = {
       "home.ps.tag4": "Apache-2.0",
       "home.ps.cta": "查看规范 →",
 
+      "home.ac.index": "项目 03 · 知识库",
+      "home.ac.desc":
+        "面向蓝队加固、安全合规与红队个人笔记的极简开源安全知识库与蒸馏引擎——同时支持人类查阅与 AI Agent 检索。",
+      "home.ac.li1": "<strong>三域知识库</strong>：覆盖蓝队、合规与红队安全笔记",
+      "home.ac.li2": "<strong>双模检索</strong>：SQLite 混合检索 Web UI + Agentic <code>cards/</code> 目录树",
+      "home.ac.li3": "<strong>自带 Key 蒸馏</strong>：出网前脱敏与 Agent-Ready 原子卡片",
+      "home.ac.li4": "<strong>零重型设施</strong>：单文件 SQLite 与 $0 离线测试套件",
+      "home.ac.tag1": "TypeScript / Bun",
+      "home.ac.tag2": "SQLite · FTS5 · Vec",
+      "home.ac.tag3": "Agentic Search",
+      "home.ac.tag4": "MIT / CC-BY-SA-4.0",
+      "home.ac.cta": "在线演示 ↗",
+
       "home.archLabel": "系统架构",
       "home.archTitle": "端到端协同工作原理",
       "home.archDesc":
