@@ -6,7 +6,7 @@
     <title>autored.ai — Automated Red Teaming for Modern Cloud</title>
     <meta
       name="description"
-      content="autored.ai — Automated Red Teaming for Modern Cloud. Open-source, cloud-isolated security automation powered by worker-runtime and pai-skills."
+      content="autored.ai — Automated Red Teaming for Modern Cloud. Open-source, cloud-isolated Red &amp; Blue Team automation powered by worker-runtime, pai-skills, askcyber, and RoleSchema."
     />
     <link rel="icon" type="image/png" href="assets/logo-mini.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,6 +35,7 @@
           <a href="projects/worker-runtime.html">worker-runtime</a>
           <a href="projects/pai-skills.html">pai-skills</a>
           <a href="projects/askcyber.html">askcyber</a>
+          <a href="https://github.com/flashoop/RoleSchema" target="_blank" rel="noopener noreferrer">RoleSchema</a>
           <a href="trial-guide.html" data-i18n="nav.trialGuide">Trial Guide</a>
           <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
         </nav>
@@ -115,9 +116,18 @@
                 <span>↗</span>
                 <span>flashoop/askcyber</span>
               </a>
+              <a
+                href="https://github.com/flashoop/RoleSchema"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="repo-pill"
+              >
+                <span>↗</span>
+                <span>flashoop/RoleSchema</span>
+              </a>
             </div>
             <div class="directions-strip" data-i18n="home.tracks">
-              Open tracks: Cloud Provisioners · Sandboxed Agents · Recon Skills · Protocol Tooling
+              Open tracks: Cloud Provisioners · Sandboxed Agents · Recon Skills · Security KB · Prompt Injection
             </div>
           </div>
         </div>
@@ -131,14 +141,14 @@
               <div class="section-label" data-i18n="home.projectsLabel">Active Repositories</div>
               <h2 data-i18n="home.projectsTitle">Core open-source building blocks of autored.ai</h2>
               <p class="section-desc" data-i18n="home.projectsDesc">
-                Each repository solves one layer of automated red teaming cleanly with strict
-                boundaries, Apache-2.0 licensing, and offline $0 test suites so anyone can
-                contribute immediately.
+                All four repositories are core open-source modules for automated Red Team &amp; Blue
+                Team operations—each solving one layer cleanly with strict boundaries, open-source
+                licensing, and offline $0 test suites so anyone can contribute immediately.
               </p>
             </div>
           </div>
 
-          <div class="grid-3">
+          <div class="grid-2">
             <!-- Project Alpha: worker-runtime -->
             <article class="card card-interactive">
               <div class="card-top">
@@ -289,6 +299,60 @@
                 </a>
               </div>
             </article>
+
+            <!-- Project Delta: RoleSchema -->
+            <article class="card card-interactive">
+              <div class="card-top">
+                <span class="card-index" data-i18n="home.rs.index">PROJECT 04 · PROMPT GATEWAY</span>
+                <span class="status-badge">
+                  <span class="status-dot"></span>
+                  <span data-i18n="home.statusActive">Active Development</span>
+                </span>
+              </div>
+
+              <h3>RoleSchema</h3>
+              <p data-i18n="home.rs.desc">
+                Structured JSON/YAML role preset library &amp; zero-dependency browser extension for
+                ChatGPT, Gemini, and DeepSeek. Built to invite contributors researching cross-vendor
+                LLM prompt injection to contribute reverse-proxy gateway injection presets—a core
+                module for automated Red &amp; Blue Team operations.
+              </p>
+
+              <ul class="card-list">
+                <li data-i18n-html="home.rs.li1"><strong>Structured presets</strong>: Markdown + YAML frontmatter with SHA-256 verified <code>index.json</code></li>
+                <li data-i18n-html="home.rs.li2"><strong>Multi-vendor LLMs</strong>: ChatGPT, Gemini &amp; DeepSeek via Manifest V3 extension (Chrome / Edge)</li>
+                <li data-i18n-html="home.rs.li3"><strong>Gateway injection research</strong>: open schema for community reverse-proxy prompt injection presets</li>
+                <li data-i18n-html="home.rs.li4"><strong>Zero-bloat &amp; verifiable</strong>: <code>template</code>/<code>prepend</code>/<code>append</code>/<code>replace</code> modes + offline tests</li>
+              </ul>
+
+              <div class="tag-list" style="margin-bottom: 20px">
+                <span class="tag" data-i18n="home.rs.tag1">JSON / YAML Schema</span>
+                <span class="tag" data-i18n="home.rs.tag2">Manifest V3 · ESM</span>
+                <span class="tag" data-i18n="home.rs.tag3">Prompt Injection</span>
+                <span class="tag" data-i18n="home.rs.tag4">Apache-2.0</span>
+              </div>
+
+              <div class="card-footer">
+                <a
+                  href="https://github.com/flashoop/RoleSchema"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                  data-i18n="home.githubRepo"
+                >
+                  GitHub Repo ↗
+                </a>
+                <a
+                  href="https://github.com/flashoop/RoleSchema#contribute"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                  data-i18n="home.rs.cta"
+                >
+                  Contribute Preset ↗
+                </a>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -412,6 +476,7 @@
           <a href="projects/worker-runtime.html">worker-runtime</a>
           <a href="projects/pai-skills.html">pai-skills</a>
           <a href="projects/askcyber.html">askcyber</a>
+          <a href="https://github.com/flashoop/RoleSchema" target="_blank" rel="noopener noreferrer">RoleSchema</a>
           <a href="trial-guide.html" data-i18n="nav.trialGuide">Trial Guide</a>
           <a href="contribute.html" data-i18n="nav.contribute">Contribute</a>
           <a href="mailto:flashoop@gmail.com">flashoop@gmail.com</a>

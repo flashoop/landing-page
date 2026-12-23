@@ -6,7 +6,7 @@ window.SITE_I18N = {
       index: {
         title: "autored.ai — 面向现代云环境的自动化红队平台",
         description:
-          "autored.ai — 面向现代云环境的自动化红队平台。由 worker-runtime 与 pai-skills 驱动的开源、云端隔离安全自动化基础设施。",
+          "autored.ai — 面向现代云环境的自动化红队平台。由 worker-runtime、pai-skills、askcyber 与 RoleSchema 驱动的开源自动化红队与蓝队基础设施。",
       },
       contribute: {
         title: "成为贡献者 — autored.ai",
@@ -68,12 +68,12 @@ window.SITE_I18N = {
       "home.exploreProjects": "探索项目",
       "home.becomeContributor": "成为贡献者",
       "home.applyTrial": "申请试用",
-      "home.tracks": "开放方向：云端基础设施 · 沙箱智能体 · 信息收集技能 · 协议工具链",
+      "home.tracks": "开放方向：云端基础设施 · 沙箱智能体 · 信息收集技能 · 安全知识库 · Prompt 注入研究",
 
       "home.projectsLabel": "活跃仓库",
       "home.projectsTitle": "autored.ai 的核心开源基础组件",
       "home.projectsDesc":
-        "每个仓库都以清晰的边界解决自动化红队中的一个层级，采用 Apache-2.0 协议，并提供零成本离线测试套件，让任何人都能立即参与贡献。",
+        "四个仓库共同构成自动化红队与蓝队的核心开源模块——各自以清晰的边界解决一个层级，采用开放源码协议，并提供零成本离线测试套件，让任何人都能立即参与贡献。",
 
       "home.wr.index": "项目 01 · 运行时",
       "home.statusActive": "积极开发中",
@@ -116,6 +116,19 @@ window.SITE_I18N = {
       "home.ac.tag4": "MIT / CC-BY-SA-4.0",
       "home.ac.details": "查看详情 →",
       "home.ac.cta": "在线演示 ↗",
+
+      "home.rs.index": "项目 04 · PROMPT 网关注入",
+      "home.rs.desc":
+        "基于结构化 JSON/YAML 的角色预设库与零依赖浏览器扩展，支持 ChatGPT、Gemini 与 DeepSeek。旨在鼓励更多贡献者针对不同厂商大模型开展 Prompt 注入研究，共同贡献反向代理网关注入预设，与其余三个开源项目同为自动化红队与蓝队的核心模块。",
+      "home.rs.li1": "<strong>结构化预设</strong>：Markdown + YAML Frontmatter，附带 SHA-256 校验的 <code>index.json</code>",
+      "home.rs.li2": "<strong>多厂商大模型</strong>：通过零依赖 Manifest V3 扩展支持 ChatGPT、Gemini 与 DeepSeek",
+      "home.rs.li3": "<strong>网关注入研究</strong>：开放规范鼓励贡献针对不同厂商大模型的反向代理网关注入方案",
+      "home.rs.li4": "<strong>零冗余可验证</strong>：支持 <code>template</code>/<code>prepend</code>/<code>append</code>/<code>replace</code> 模式与离线测试套件",
+      "home.rs.tag1": "JSON / YAML 规范",
+      "home.rs.tag2": "Manifest V3 · ESM",
+      "home.rs.tag3": "Prompt 注入",
+      "home.rs.tag4": "Apache-2.0",
+      "home.rs.cta": "贡献注入预设 ↗",
 
       "home.archLabel": "系统架构",
       "home.archTitle": "端到端协同工作原理",

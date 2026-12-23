@@ -9,5 +9,7 @@ window.SITE_CONFIG = {
   repos: {
     workerRuntime: "https://github.com/flashoop/worker-runtime",
     paiSkills: "https://github.com/flashoop/pai-skills",
+    askcyber: "https://github.com/flashoop/askcyber",
+    roleSchema: "https://github.com/flashoop/RoleSchema",
   },
 };

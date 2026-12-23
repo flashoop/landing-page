@@ -142,12 +142,13 @@ pre,
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .nav-links a {
   font-size: 14px;
   color: var(--text-secondary);
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
@@ -160,6 +161,11 @@ pre,
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
 }
 
 .icon-btn {
@@ -768,6 +774,16 @@ td code {
 }
 
 /* Responsive */
+@media (max-width: 1040px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 820px) {
   .grid-2,
   .grid-3,
