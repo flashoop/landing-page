@@ -31,7 +31,7 @@ window.SITE_I18N = {
       "trial-guide": {
         title: "试用接入与报告指南 — autored.ai",
         description:
-          "完整客户试用流程说明：申请试用、接收邀请码邮件、完成 DNS TXT 归属校验、添加 staging 域名并签署授权协议、运行云端隔离测试并导出报告。",
+          "完整客户试用流程说明：用邮箱验证码登录、完成 DNS TXT 归属校验、添加 staging 域名并签署授权协议、运行云端隔离测试并导出报告。",
       },
     },
 
@@ -67,7 +67,7 @@ window.SITE_I18N = {
         "<strong>autored.ai</strong> 是一个面向现代云环境的开源自动化红队平台。我们维护可审计、零冗余的授权安全自动化基础组件——将临时云端 Worker 运行时与纯 Markdown 智能体技能规范相结合，专为隔离性、确定性与开放标准而设计。",
       "home.exploreProjects": "探索项目",
       "home.becomeContributor": "成为贡献者",
-      "home.applyTrial": "申请试用",
+      "home.applyTrial": "免费试用",
       "home.tracks": "开放方向：云端基础设施 · 沙箱智能体 · 信息收集技能 · 安全知识库 · Prompt 注入研究",
 
       "home.projectsLabel": "活跃仓库",
@@ -369,9 +369,9 @@ window.SITE_I18N = {
       "home.trialGuide": "查看试用流程",
       "tg.eyebrow": "自助试用 · 云端隔离",
       "tg.subline": "端到端客户接入与测试流程",
-      "tg.h1": "从试用申请到安全报告，完整 6 步接入指南。",
+      "tg.h1": "从邮箱登录到安全报告，完整 6 步接入指南。",
       "tg.lead":
-        "本指南使用 <code>staging.autored.ai</code> 上一次完整的真实试用测试过程与结果截图，演示如何申请试用、接收邀请码、通过 DNS TXT 校验域名归属、签署授权协议启动云端测试，并导出可复现的 Markdown 报告。",
+        "本指南使用 <code>staging.autored.ai</code> 上一次完整的真实试用测试过程与结果截图，演示如何用邮箱和 6 位验证码登录、通过 DNS TXT 校验域名归属、签署授权协议启动云端测试，并导出可复现的 Markdown 报告。",
       "tg.ctaPortal": "打开试用入口 →",
       "tg.ctaStep1": "从第 1 步开始阅读 ↓",
       "tg.meta1": "1 次免费完整测试",
@@ -379,10 +379,10 @@ window.SITE_I18N = {
       "tg.meta3": "20 分钟测试时限",
       "tg.meta4": "一次性隔离云虚拟机",
 
-      "tg.p1.title": "申请试用",
-      "tg.p1.sub": "提交公司与企业邮箱",
-      "tg.p2.title": "接收邀请码",
-      "tg.p2.sub": "查收邮件并一键登录",
+      "tg.p1.title": "填写邮箱",
+      "tg.p1.sub": "登录与注册同一步",
+      "tg.p2.title": "输入验证码",
+      "tg.p2.sub": "查收 6 位邮件验证码",
       "tg.p3.title": "DNS TXT 校验",
       "tg.p3.sub": "验证 staging 域名归属",
       "tg.p4.title": "选择主机与授权",
@@ -393,49 +393,49 @@ window.SITE_I18N = {
       "tg.p6.sub": "下载 Markdown 完整报告",
 
       // Step 1
-      "tg.s1.title": "申请试用（Request a trial）",
+      "tg.s1.title": "填写邮箱（Sign in or register）",
       "tg.s1.desc":
-        "访问 <code>https://trial.autored.ai</code>，点击 <strong>Request a trial</strong>，使用公司企业邮箱提交试用申请。",
+        "访问 <code>https://trial.autored.ai</code> 并填写邮箱。登录与注册是同一步，无需填写申请表。",
       "tg.s1.listTitle": "操作步骤",
-      "tg.s1.li1": "在登录页点击 <strong>Request a trial</strong> 切换到自助申请表单。",
-      "tg.s1.li2": "填写 <strong>Company</strong>（公司名称）与 <strong>Work email</strong>（企业工作邮箱）。",
-      "tg.s1.li3": "点击 <strong>Email me an invitation</strong>；页面会提示前往收件箱查收邀请邮件。",
+      "tg.s1.li1": "在 <strong>Sign in or register</strong> 卡片中填写 <strong>Email</strong>（邮箱）。",
+      "tg.s1.li2": "点击 <strong>Email me a code</strong>。",
+      "tg.s1.li3": "页面随即要求输入验证码，6 位验证码会发送到你的邮箱。",
       "tg.s1.li4": "如果只想先看效果，也可以直接点击下方 <strong>View Demo</strong> 浏览内置录制演示。",
-      "tg.s1.noteTitle": "企业邮箱与防滥用限制",
+      "tg.s1.noteTitle": "邮箱选择与防滥用限制",
       "tg.s1.note1":
-        "仅支持企业工作邮箱（不接受 gmail、outlook、qq、163 等公共个人邮箱）。每个企业域名 30 天内最多申请 2 次试用。",
+        "建议使用工作邮箱：系统以邮箱域名作为你的组织名称。也支持 Gmail、Outlook、QQ、163 等个人邮箱。每个邮箱 30 天内可试用 1 次，每个企业域名最多 2 次。",
       "tg.s1.note2":
-        "提交申请后不会立即创建授权额度，只有在你真正使用邮件中的邀请码登录后，系统才会激活试用额度。",
+        "新用户只有在输入验证码、证明邮箱属于自己之后，系统才会创建试用授权。",
       "tg.s1.cap":
-        "图 1：在 trial.autored.ai 填写公司名称与企业工作邮箱，点击“Email me an invitation”发送邀请码。",
+        "图 1：在 trial.autored.ai 填写邮箱，点击“Email me a code”获取验证码。",
 
       // Step 2
-      "tg.s2.title": "接收邮件邀请码并登录激活",
+      "tg.s2.title": "输入 6 位验证码",
       "tg.s2.desc":
-        "几秒内你的企业邮箱会收到一封标题为 <strong>Your AutoRed security trial</strong> 的纯文本邮件，包含一键登录链接与备用邀请码。",
+        "你的邮箱会收到一封标题为 <strong>Your AutoRed sign-in code</strong> 的纯文本邮件，在页面中输入其中的验证码即可登录。",
       "tg.s2.listTitle": "操作步骤",
-      "tg.s2.li1": "在收件箱找到来自 AutoRed Trial 的邀请邮件（请保留此邮件，后续复查报告仍使用同一邀请码）。",
-      "tg.s2.li2": "点击邮件中的 <code>https://trial.autored.ai/#invite=...</code> 链接，邀请码会自动填入输入框。",
-      "tg.s2.li3": "输入同一 <strong>Work email</strong>，点击 <strong>Continue</strong> 完成首次激活与登录。",
-      "tg.s2.noteTitle": "隐私与有效期说明",
+      "tg.s2.li1": "打开邮件并复制 6 位验证码，保持试用页面不要关闭。",
+      "tg.s2.li2": "填入 <strong>Verification code</strong> 并点击 <strong>Sign in</strong>；新用户会同时完成注册。",
+      "tg.s2.li3": "验证码过期或没有收到？点击 <strong>Send a new code</strong> 重新获取，只有最新的验证码有效。",
+      "tg.s2.noteTitle": "验证码与试用有效期",
       "tg.s2.note1":
-        "邀请码放在 URL Fragment（<code>#invite=...</code>）中，由浏览器前端读取后立即从地址栏移除，绝不会出现在服务端访问日志或 Referer 中。",
+        "每个验证码 <strong>10 分钟</strong>内有效，只能使用一次，输错 5 次后失效。每小时最多可获取 5 个验证码。",
       "tg.s2.note2":
-        "首次邀请链接有效期为 <strong>7 天</strong>；激活后试用有效期为 <strong>14 天</strong>，期间可随时用同一邀请码重新登录查看与下载报告。",
+        "试用有效期为 <strong>14 天</strong>，期间可随时用同一邮箱和新的验证码重新登录，查看结果并下载报告，无需保存任何信息。",
       "tg.s2.cap1":
-        "图 2a：企业邮箱收到的纯文本邀请邮件，附带一键激活链接与备用邀请码。",
+        "图 2a：包含 6 位验证码的纯文本邮件。",
       "tg.s2.cap2":
-        "图 2b：打开邀请链接后自动填充 Invite code，输入企业邮箱并点击 Continue 登录。",
+        "图 2b：输入验证码并点击“Sign in”登录。",
 
       // Step 3
       "tg.s3.title": "添加 Staging Host 并完成 DNS TXT 校验",
       "tg.s3.desc":
         "所有云端测试仅允许针对你自己拥有控制权的测试/预发域名。通过发布一条 DNS TXT 记录即可完成所有权证明。",
       "tg.s3.listTitle": "操作步骤",
-      "tg.s3.li1": "在 <strong>Add your staging API</strong> 卡片中输入精确的公网主机名，例如 <code>staging.autored.ai</code>（不含 <code>https://</code>、路径、端口或通配符，且必须具有公网 IPv4 A 记录）。",
+      "tg.s3.li1": "在 <strong>Add your staging API</strong> 卡片中输入精确的公网主机名，例如 <code>staging.autored.ai</code>（不含 <code>https://</code>、路径、端口、IP 地址或通配符）。",
       "tg.s3.li2": "点击 <strong>Get the DNS record</strong>，系统会生成唯一且确定性的 TXT 校验记录：<code>_worker-lab-trial.&lt;host&gt;</code>。",
       "tg.s3.li3": "使用 <strong>Copy</strong> 按钮复制 Name 和 Value，在你的 DNS 控制台（Cloudflare、Route 53、阿里云 DNS 等）添加该 TXT 记录。",
-      "tg.s3.li4": "生效后返回页面点击 <strong>Check and add</strong>；校验通过后主机立即锁定到你的试用授权中（最多可添加 3 个 staging 主机）。",
+      "tg.s3.li4": "生效后返回页面点击 <strong>Check and add</strong>。系统只核验 TXT 记录：找到后主机立即锁定到你的试用授权中（最多可添加 3 个 staging 主机）。",
       "tg.s3.noteTitle": "DNS 控制台填写提示",
       "tg.s3.note1":
         "多数 DNS 控制台会自动在主机记录末尾补全根域名：例如对于 <code>staging.autored.ai</code>，在 Cloudflare/阿里云 DNS 中主机名只需填写 <code>_worker-lab-trial.staging</code>。",
@@ -503,9 +503,9 @@ window.SITE_I18N = {
       "tg.s6.li4": "<strong>覆盖度表格（Coverage）</strong>：按 Wave 与 Step 列出每个节点的执行状态与证据数量。",
       "tg.s6.noteTitle": "完工邮件与二次回看",
       "tg.s6.note1":
-        "测试结束时系统会向你的企业邮箱发送标题为 <strong>Your AutoRed security test has finished</strong> 的通知邮件——邮件正文<strong>绝不包含</strong>任何漏洞详情、目标域名或敏感证据，仅提示你回到控制台查看。",
+        "测试结束时系统会向你的登录邮箱发送标题为 <strong>Your AutoRed security test has finished</strong> 的通知邮件——邮件正文<strong>绝不包含</strong>任何漏洞详情、目标域名或敏感证据，仅提示你回到控制台查看。",
       "tg.s6.note2":
-        "即使关闭了浏览器，在 14 天有效期内随时使用同一企业邮箱和原始邀请码登录 <code>trial.autored.ai</code>，即可重新浏览图谱或再次下载报告。",
+        "即使关闭了浏览器，在 14 天有效期内随时使用同一邮箱和新的验证码登录 <code>trial.autored.ai</code>，即可重新浏览图谱或再次下载报告。",
       "tg.s6.reportBar": "staging.autored.ai 真实导出报告节选（已由 trial gateway 过滤脱敏）",
 
       // Security Guarantees & FAQ
@@ -523,12 +523,18 @@ window.SITE_I18N = {
 
       "tg.faqLabel": "常见问题",
       "tg.faqTitle": "接入与排查 FAQ",
+      "tg.q5.q": "没有收到登录验证码怎么办？",
+      "tg.q5.a":
+        "请先检查垃圾邮件，再点击 <strong>Send a new code</strong>。如果你的试用已结束，或所在企业近期的试用名额已用完，系统不会发送邮件，此时请联系 <a href=\"mailto:flashoop@gmail.com\" class=\"mono\" style=\"text-decoration: underline\">flashoop@gmail.com</a>。",
+      "tg.q6.q": "域名必须有 A 记录才能通过校验吗？",
+      "tg.q6.a":
+        "不需要，TXT 记录即可通过校验并启动测试。但测试只能访问具有公网 IPv4 地址的主机：没有地址时测试不会有任何发现，且仍会用掉唯一的一次运行，因此请在点击 <strong>Start test</strong> 之前先发布 A 记录。",
       "tg.q1.q": "DNS TXT 记录添加了但提示未找到怎么办？",
       "tg.q1.a":
         "新添加的 TXT 记录通常需要 1–5 分钟全球生效。同时检查 DNS 控制台是否自动追加了主域名（避免出现 <code>_worker-lab-trial.staging.autored.ai.autored.ai</code> 重复后缀），可用 <code>dig TXT</code> 确认后再点 <strong>Check and add</strong>。",
       "tg.q2.q": "关闭网页后测试会中断吗？报告会丢失吗？",
       "tg.q2.a":
-        "不会。测试在云端异步执行，结束后会发送邮件提醒。在邀请有效期内，随时用同一工作邮箱和邀请码登录 <code>trial.autored.ai</code> 即可查看结果并下载报告。",
+        "不会。测试在云端异步执行，结束后会发送邮件提醒。在试用有效期内，随时用同一邮箱和新的验证码登录 <code>trial.autored.ai</code> 即可查看结果并下载报告。",
       "tg.q3.q": "试用只支持 1 次运行，如果中途手动停止会怎样？",
       "tg.q3.a":
         "当云端 Worker 启动时即计为 1 次运行；如果点击 <strong>Stop</strong>，系统会立即回收虚拟机并保留已记录的所有发现。若在 Worker 启动前就因环境原因失败，系统会自动退还次数（最多 2 次）。",
@@ -539,7 +545,7 @@ window.SITE_I18N = {
       "tg.ctaLabel": "准备开始",
       "tg.ctaTitle": "在你的 Staging API 上跑一次免费自动化红队测试",
       "tg.ctaDesc":
-        "全程自助接入，约 3 分钟完成申请与 DNS 验证，20 分钟内获得带可复现 Proof 的完整安全报告。",
+        "全程自助接入，约 3 分钟完成登录与 DNS 验证，测试开始后 20 分钟内获得带可复现 Proof 的完整安全报告。",
       "tg.ctaPrimary": "前往 trial.autored.ai →",
       "tg.ctaSecondary": "联系我们",
     },

@@ -6,7 +6,7 @@
     <title>Trial Onboarding &amp; Report Guide — autored.ai</title>
     <meta
       name="description"
-      content="Complete customer walkthrough for autored.ai self-serve security trials: request a trial, verify your staging host via DNS TXT, sign Rules of Engagement, run a cloud-isolated test, and download the Markdown report."
+      content="Complete customer walkthrough for autored.ai self-serve security trials: sign in with an emailed code, verify your staging host via DNS TXT, sign Rules of Engagement, run a cloud-isolated test, and download the Markdown report."
     />
     <link rel="icon" type="image/png" href="assets/logo-mini.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -77,11 +77,11 @@
             <span class="hero-subline" data-i18n="tg.subline">END-TO-END CUSTOMER WALKTHROUGH</span>
           </div>
 
-          <h1 data-i18n="tg.h1">From trial request to verified security report in 6 steps.</h1>
+          <h1 data-i18n="tg.h1">From email sign-in to verified security report in 6 steps.</h1>
 
           <p class="hero-lead" data-i18n-html="tg.lead">
-            Follow a complete real-world run on <code>staging.autored.ai</code>—from requesting an
-            invitation with your work email and proving domain ownership via DNS TXT, to signing the
+            Follow a complete real-world run on <code>staging.autored.ai</code>—from signing in with
+            your email and a 6-digit code and proving domain ownership via DNS TXT, to signing the
             Rules of Engagement, watching results in real time, and downloading the Markdown report.
           </p>
 
@@ -105,13 +105,13 @@
           <nav class="pipeline-strip" aria-label="Trial onboarding steps">
             <a href="#step-1" class="pipeline-step">
               <span class="pipeline-step-num">STEP 01</span>
-              <span class="pipeline-step-title" data-i18n="tg.p1.title">Request Trial</span>
-              <span class="pipeline-step-sub" data-i18n="tg.p1.sub">Company &amp; work email</span>
+              <span class="pipeline-step-title" data-i18n="tg.p1.title">Enter Email</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p1.sub">Sign in or register</span>
             </a>
             <a href="#step-2" class="pipeline-step">
               <span class="pipeline-step-num">STEP 02</span>
-              <span class="pipeline-step-title" data-i18n="tg.p2.title">Invite Email</span>
-              <span class="pipeline-step-sub" data-i18n="tg.p2.sub">One-click code sign-in</span>
+              <span class="pipeline-step-title" data-i18n="tg.p2.title">Enter Code</span>
+              <span class="pipeline-step-sub" data-i18n="tg.p2.sub">6-digit code by email</span>
             </a>
             <a href="#step-3" class="pipeline-step">
               <span class="pipeline-step-num">STEP 03</span>
@@ -137,16 +137,16 @@
         </div>
       </section>
 
-      <!-- Step 1: Request a Trial -->
+      <!-- Step 1: Enter Your Email -->
       <section id="step-1" class="section step-block">
         <div class="container">
           <div class="step-head">
             <div class="step-badge">01</div>
             <div>
-              <h2 data-i18n="tg.s1.title">Request a trial</h2>
+              <h2 data-i18n="tg.s1.title">Enter your email</h2>
               <p data-i18n-html="tg.s1.desc">
-                Visit <code>https://trial.autored.ai</code>, click <strong>Request a trial</strong>,
-                and submit your company name and corporate email address.
+                Visit <code>https://trial.autored.ai</code> and enter your email. Signing in and
+                registering are the same step, so there is no application form to fill in.
               </p>
             </div>
           </div>
@@ -156,15 +156,14 @@
               <h3 data-i18n="tg.s1.listTitle">What to do</h3>
               <ol>
                 <li data-i18n-html="tg.s1.li1">
-                  On the sign-in screen, click <strong>Request a trial</strong> to open the
-                  self-serve application form.
+                  Under <strong>Sign in or register</strong>, enter your <strong>Email</strong>.
                 </li>
                 <li data-i18n-html="tg.s1.li2">
-                  Enter your <strong>Company</strong> name and <strong>Work email</strong>.
+                  Click <strong>Email me a code</strong>.
                 </li>
                 <li data-i18n-html="tg.s1.li3">
-                  Click <strong>Email me an invitation</strong>. The page confirms an invitation is
-                  on its way to your inbox.
+                  The page asks for a verification code, and a 6-digit code is on its way to your
+                  inbox.
                 </li>
                 <li data-i18n-html="tg.s1.li4">
                   Want to preview output first? Click <strong>View Demo</strong> below the card to
@@ -174,14 +173,15 @@
             </div>
 
             <div class="callout">
-              <div class="callout-title" data-i18n="tg.s1.noteTitle">Work email &amp; fair-use limits</div>
+              <div class="callout-title" data-i18n="tg.s1.noteTitle">Which email &amp; fair-use limits</div>
               <p data-i18n="tg.s1.note1">
-                A corporate email domain is required (personal webmail such as gmail, outlook, qq, or
-                163 is not accepted). Up to 2 trials per company domain are granted every 30 days.
+                Use a work email if you can: your organization is named after its domain. Personal
+                email such as Gmail or Outlook works too. Each address gets 1 trial every 30 days,
+                and each company domain up to 2.
               </p>
               <p data-i18n="tg.s1.note2">
-                No trial grant is created until you redeem the code from your inbox, proving control
-                of the corporate email address.
+                If you are new, your trial is created only when you enter the code, which proves
+                that the inbox is yours.
               </p>
             </div>
           </div>
@@ -197,34 +197,32 @@
             <button
               type="button"
               class="shot-trigger"
-              data-lightbox-src="assets/trial-guide/01-request-trial.png"
+              data-lightbox-src="assets/trial-guide/01-sign-in.png"
               aria-label="Zoom Step 1 screenshot"
             >
               <img
-                src="assets/trial-guide/01-request-trial.png"
-                alt="Request a trial form on trial.autored.ai with Company and Work email fields"
+                src="assets/trial-guide/01-sign-in.png"
+                alt="Sign in or register form on trial.autored.ai with an email field"
                 loading="lazy"
               />
             </button>
             <figcaption class="shot-caption" data-i18n="tg.s1.cap">
-              Step 1: Enter Company and Work email on trial.autored.ai and click “Email me an
-              invitation”.
+              Step 1: Enter your email on trial.autored.ai and click “Email me a code”.
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- Step 2: Receive Invitation Email & Sign In -->
+      <!-- Step 2: Enter the Emailed Code -->
       <section id="step-2" class="section step-block">
         <div class="container">
           <div class="step-head">
             <div class="step-badge">02</div>
             <div>
-              <h2 data-i18n="tg.s2.title">Receive the invitation email &amp; sign in</h2>
+              <h2 data-i18n="tg.s2.title">Enter the 6-digit code</h2>
               <p data-i18n-html="tg.s2.desc">
-                Within seconds your inbox receives a plain-text email titled
-                <strong>Your AutoRed security trial</strong> with a one-click sign-in link and a
-                fallback invite code.
+                Your inbox receives a plain-text email titled <strong>Your AutoRed sign-in
+                code</strong>. Type its code into the page to sign in.
               </p>
             </div>
           </div>
@@ -234,31 +232,29 @@
               <h3 data-i18n="tg.s2.listTitle">What to do</h3>
               <ol>
                 <li data-i18n="tg.s2.li1">
-                  Open the invitation email from AutoRed Trial and keep it saved—you will reuse the
-                  same invite code if you come back later for your report.
+                  Open the email and copy the 6-digit code. Keep the trial page open.
                 </li>
                 <li data-i18n-html="tg.s2.li2">
-                  Click the <code>https://trial.autored.ai/#invite=...</code> link; the page
-                  automatically populates the <strong>Invite code</strong> field.
+                  Enter it under <strong>Verification code</strong> and click <strong>Sign
+                  in</strong>. If you are new, this also registers you.
                 </li>
                 <li data-i18n-html="tg.s2.li3">
-                  Enter the same <strong>Work email</strong> and click <strong>Continue</strong> to
-                  activate your grant and sign in.
+                  Code expired or missing? Click <strong>Send a new code</strong>. Only the newest
+                  code works.
                 </li>
               </ol>
             </div>
 
             <div class="callout">
-              <div class="callout-title" data-i18n="tg.s2.noteTitle">Privacy &amp; invite lifetime</div>
+              <div class="callout-title" data-i18n="tg.s2.noteTitle">Code &amp; trial lifetime</div>
               <p data-i18n-html="tg.s2.note1">
-                The code travels in the URL fragment (<code>#invite=...</code>), which browsers
-                never send to servers and the page strips immediately after reading—keeping invite
-                codes out of access logs and Referer headers.
+                Each code works once, for <strong>10 minutes</strong>, and stops working after 5
+                wrong tries. You can ask for up to 5 codes an hour.
               </p>
               <p data-i18n-html="tg.s2.note2">
-                Unopened invite links expire after <strong>7 days</strong>. Once activated, your
-                grant stays active for <strong>14 days</strong> so you can sign back in anytime to
-                review findings and download reports.
+                Your trial stays active for <strong>14 days</strong>. Sign in again anytime with the
+                same email and a new code to review findings and download reports. There is nothing
+                to save or remember.
               </p>
             </div>
           </div>
@@ -269,24 +265,23 @@
                 <span class="shot-dots" aria-hidden="true">
                   <span class="shot-dot"></span><span class="shot-dot"></span><span class="shot-dot"></span>
                 </span>
-                <span class="shot-url">Inbox — Your AutoRed security trial</span>
+                <span class="shot-url">Inbox — Your AutoRed sign-in code</span>
                 <span class="shot-zoom-hint" data-i18n="ui.zoom">Click to zoom</span>
               </div>
               <button
                 type="button"
                 class="shot-trigger"
-                data-lightbox-src="assets/trial-guide/02-invite-email.png"
-                aria-label="Zoom Step 2a invitation email screenshot"
+                data-lightbox-src="assets/trial-guide/02-code-email.png"
+                aria-label="Zoom Step 2a sign-in code email"
               >
                 <img
-                  src="assets/trial-guide/02-invite-email.png"
-                  alt="Plain-text invitation email containing the trial.autored.ai invite link and code"
+                  src="assets/trial-guide/02-code-email.png"
+                  alt="Plain-text email containing a 6-digit sign-in code"
                   loading="lazy"
                 />
               </button>
               <figcaption class="shot-caption" data-i18n="tg.s2.cap1">
-                Step 2a: Plain-text invitation email containing the one-click link and fallback
-                invite code.
+                Step 2a: The plain-text email with your 6-digit code.
               </figcaption>
             </figure>
 
@@ -301,18 +296,17 @@
               <button
                 type="button"
                 class="shot-trigger"
-                data-lightbox-src="assets/trial-guide/03-signin.png"
-                aria-label="Zoom Step 2b sign-in screenshot"
+                data-lightbox-src="assets/trial-guide/03-enter-code.png"
+                aria-label="Zoom Step 2b verification code screenshot"
               >
                 <img
-                  src="assets/trial-guide/03-signin.png"
-                  alt="Open your invitation screen with work email and pre-filled invite code"
+                  src="assets/trial-guide/03-enter-code.png"
+                  alt="Check your inbox screen with the verification code entered"
                   loading="lazy"
                 />
               </button>
               <figcaption class="shot-caption" data-i18n="tg.s2.cap2">
-                Step 2b: Invite code is auto-filled from the link; enter your Work email and click
-                Continue.
+                Step 2b: Enter the code and click “Sign in”.
               </figcaption>
             </figure>
           </div>
@@ -340,7 +334,7 @@
                 <li data-i18n-html="tg.s3.li1">
                   In <strong>Add your staging API</strong>, enter one exact public hostname such as
                   <code>staging.autored.ai</code> (no <code>https://</code>, path, port, IP address,
-                  or wildcard; must resolve to a public IPv4 A record).
+                  or wildcard).
                 </li>
                 <li data-i18n-html="tg.s3.li2">
                   Click <strong>Get the DNS record</strong> to generate your unique TXT challenge:
@@ -351,8 +345,9 @@
                   your DNS provider (Cloudflare, Route 53, Aliyun DNS, etc.).
                 </li>
                 <li data-i18n-html="tg.s3.li4">
-                  Return and click <strong>Check and add</strong>. Once verified, the host is locked
-                  into your signed grant (up to 3 staging hosts per trial).
+                  Return and click <strong>Check and add</strong>. The TXT record is the only thing
+                  checked: once it is found, the host is locked into your signed grant (up to 3
+                  staging hosts per trial).
                 </li>
               </ol>
             </div>
@@ -722,8 +717,8 @@
               </p>
               <p data-i18n-html="tg.s6.note2">
                 Closing your browser never loses your report: sign back in at
-                <code>trial.autored.ai</code> with your work email and original invite code anytime
-                within 14 days to revisit the graphs or download the report again.
+                <code>trial.autored.ai</code> with the same email and a new code anytime within 14
+                days to revisit the graphs or download the report again.
               </p>
             </div>
           </div>
@@ -831,6 +826,27 @@ curl -H "Authorization: Bearer alice-1" https://staging.autored.ai/api/v1/invoic
 
           <div class="grid-2">
             <article class="card faq-card">
+              <h3 data-i18n="tg.q5.q">I did not receive a sign-in code. What now?</h3>
+              <p data-i18n-html="tg.q5.a">
+                Check your spam folder, then click <strong>Send a new code</strong>. No email is sent
+                if your trial is over or your company has used its trials for now. In that case, write
+                to
+                <a href="mailto:flashoop@gmail.com" class="mono" style="text-decoration: underline"
+                  >flashoop@gmail.com</a
+                >.
+              </p>
+            </article>
+
+            <article class="card faq-card">
+              <h3 data-i18n="tg.q6.q">Does my host need an A record to pass verification?</h3>
+              <p data-i18n-html="tg.q6.a">
+                No, the TXT record is enough to verify it and start a test. But the test can only reach
+                a host with a public IPv4 address: without one it finds nothing and still uses your one
+                run, so publish the A record before you click <strong>Start test</strong>.
+              </p>
+            </article>
+
+            <article class="card faq-card">
               <h3 data-i18n="tg.q1.q">I published the DNS TXT record, why wasn’t it found yet?</h3>
               <p data-i18n-html="tg.q1.a">
                 New TXT records typically take 1–5 minutes to propagate globally. Also verify your
@@ -844,8 +860,8 @@ curl -H "Authorization: Bearer alice-1" https://staging.autored.ai/api/v1/invoic
               <h3 data-i18n="tg.q2.q">Will closing my browser stop the test or lose my report?</h3>
               <p data-i18n-html="tg.q2.a">
                 No. Testing runs asynchronously on our cloud worker and emails you once finished.
-                Sign back in at <code>trial.autored.ai</code> with your work email and original
-                invite code anytime before your invite expires.
+                Sign back in at <code>trial.autored.ai</code> with the same email and a new code
+                anytime before your trial expires.
               </p>
             </article>
 
@@ -888,8 +904,8 @@ curl -H "Authorization: Bearer alice-1" https://staging.autored.ai/api/v1/invoic
                 style="margin: 12px 0 0; color: var(--text-secondary); max-width: 580px"
                 data-i18n="tg.ctaDesc"
               >
-                Self-serve onboarding takes about 3 minutes—receive your code, verify DNS, and get a
-                reproducible Markdown report within 20 minutes.
+                Self-serve onboarding takes about 3 minutes—enter your code, verify DNS, and get a
+                reproducible Markdown report within 20 minutes of testing.
               </p>
             </div>
 
